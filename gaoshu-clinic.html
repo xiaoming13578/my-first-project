@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高数诊所 · 大一高等数学纠错与错题本</title>
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<style>
+:root{
+  --paper:#fbf9f5;
+  --card:#ffffff;
+  --ink:#1d1c1a;
+  --sub:#6d6a63;
+  --mute:#9b978e;
+  --line:#e6e1d7;
+  --line2:#f0ece3;
+  --accent:#3a56c4;
+  --accent-soft:#eef1fb;
+  --teal:#0f766e;
+  --teal-soft:#e9f5f2;
+  --good:#15803d;
+  --good-soft:#eaf5ec;
+  --bad:#b3261e;
+  --bad-soft:#fbecea;
+  --warn:#a16207;
+  --warn-soft:#fbf3e2;
+  --radius:14px;
+  --sans:'Noto Sans SC','Microsoft YaHei','PingFang SC',system-ui,-apple-system,sans-serif;
+  --serif:'Noto Serif SC','Songti SC','SimSun',Georgia,serif;
+  --mono:'JetBrains Mono',Consolas,'Courier New',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--accent);text-decoration:none}
+::selection{background:#dfe6fb}
+
+/* ===== 布局 ===== */
+.app{display:flex;min-height:100vh;align-items:stretch}
+.side{
+  width:236px;flex:0 0 236px;border-right:1px solid var(--line);
+  background:linear-gradient(180deg,#fffdf9,#f7f4ed);
+  padding:26px 18px 18px;display:flex;flex-direction:column;gap:6px;
+  position:sticky;top:0;height:100vh;overflow:auto;
+}
+.brand{display:flex;align-items:center;gap:10px;margin:0 4px 20px}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);
+  font-size:19px;font-weight:700;letter-spacing:-1px;flex:0 0 38px;
+}
+.brand-t{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.5px;line-height:1.2}
+.brand-s{font-size:11px;color:var(--mute);letter-spacing:1.4px;text-transform:uppercase}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;
+  color:#4a4741;font-size:14.5px;border:1px solid transparent;transition:.15s;
+}
+.nav-item:hover{background:#fff;border-color:var(--line2);color:var(--ink)}
+.nav-item.on{background:#fff;border-color:var(--line);color:var(--accent);font-weight:600;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.nav-item .ic{width:16px;height:16px;flex:0 0 16px;opacity:.75}
+.nav-item.on .ic{opacity:1}
+.side-foot{margin-top:auto;font-size:11.5px;color:var(--mute);line-height:1.6;padding:12px 6px 0;border-top:1px solid var(--line2)}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px 34px;border-bottom:1px solid var(--line);background:rgba(251,249,245,.86);
+  backdrop-filter:blur(8px);position:sticky;top:0;z-index:20;
+}
+.tb-title{font-family:var(--serif);font-size:17px;font-weight:600}
+.tb-sub{font-size:12.5px;color:var(--mute)}
+.tb-right{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--sub)}
+.view{padding:30px 34px 64px;max-width:1080px;width:100%}
+
+/* ===== 通用组件 ===== */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.card+.card{margin-top:16px}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.card-t{font-family:var(--serif);font-size:16.5px;font-weight:600}
+.card-t small{font-weight:400;font-size:12px;color:var(--mute);margin-left:8px;font-family:var(--sans)}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);padding:9px 16px;border-radius:9px;font-size:14px;
+  transition:.15s;line-height:1.2;
+}
+.btn:hover{border-color:#cfc9bb;background:#fffdf9}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500}
+.btn.primary:hover{background:#32499f;border-color:#32499f}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.teal:hover{background:#0b5f58}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--sub)}
+.btn.ghost:hover{background:#f2eee5;color:var(--ink)}
+.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:7px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:99px;
+  border:1px solid var(--line);background:#fff;font-size:13px;color:var(--sub);transition:.15s;
+}
+.chip:hover{border-color:#cfc9bb;color:var(--ink)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.spacer{flex:1}
+.muted{color:var(--mute)}
+.sub{color:var(--sub)}
+.tag{
+  display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:6px;
+  background:#f3efe6;color:#6a655c;letter-spacing:.3px;
+}
+.tag.ch{background:var(--accent-soft);color:#3a4da0}
+.tag.ok{background:var(--good-soft);color:var(--good)}
+.tag.no{background:var(--bad-soft);color:var(--bad)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+hr.sep{border:none;border-top:1px solid var(--line2);margin:20px 0}
+
+/* ===== 首页 ===== */
+.hero{
+  border-radius:16px;border:1px solid var(--line);padding:26px 28px;margin-bottom:18px;
+  background:linear-gradient(120deg,#fffefb 0%,#f4f2ff 60%,#eef4f3 100%);
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+}
+.hero-t{font-family:var(--serif);font-size:24px;font-weight:700;margin:0 0 6px;letter-spacing:.4px}
+.hero-d{color:var(--sub);font-size:13.5px;max-width:520px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.stat-n{font-family:var(--serif);font-size:28px;font-weight:700;line-height:1.1}
+.stat-l{font-size:12.5px;color:var(--mute);margin-top:4px}
+.bar{height:7px;border-radius:99px;background:#f0ece3;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.krow{display:flex;align-items:center;gap:14px;padding:9px 0}
+.krow .nm{width:150px;font-size:13.5px;color:#44403a}
+.krow .bar{flex:1}
+.krow .pc{width:70px;text-align:right;font-size:12.5px;color:var(--sub);font-variant-numeric:tabular-nums}
+
+/* ===== 题目 ===== */
+.qwrap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 28px}
+.qmeta{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:12px;color:var(--mute)}
+.qtext{font-size:16.5px;line-height:2.15;margin-bottom:20px}
+.qtext .m{font-size:1.02em}
+.imath{display:inline-block;vertical-align:-0.35em;padding:0 2px}
+.qtext .imath{margin:2px 0}
+.explain .imath,.verdict .imath,.rp-list .imath{max-width:100%}
+.opts{display:flex;flex-direction:column;gap:9px;margin-bottom:6px}
+.opt{
+  display:flex;gap:11px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);
+  border-radius:10px;background:#fff;font-size:14.5px;text-align:left;transition:.15s;
+}
+.opt:hover{border-color:#cfc9bb;background:#fffdf9}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.opt .k{font-weight:700;color:var(--sub);flex:0 0 18px}
+.answer-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input.ans{
+  flex:1;min-width:260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;
+  font-family:var(--mono);font-size:15px;background:#fff;color:var(--ink);
+}
+input.ans:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(58,86,196,.1)}
+.hintline{font-size:12px;color:var(--mute);margin-top:7px}
+.verdict{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:11px;margin:16px 0 0;font-size:14px}
+.verdict.ok{background:var(--good-soft);border:1px solid #cfe6d6}
+.verdict.no{background:var(--bad-soft);border:1px solid #f0d2ce}
+.verdict.neutral{background:#f6f4ef;border:1px solid var(--line)}
+.verdict b{font-family:var(--serif)}
+.explain{border-left:3px solid var(--accent);background:#fbfaff;padding:14px 16px;border-radius:0 10px 10px 0;margin-top:14px;font-size:14px}
+.explain h4{margin:0 0 8px;font-size:13px;color:var(--accent);letter-spacing:.5px}
+.pit{background:var(--warn-soft);border:1px solid #f0e0bd;border-radius:10px;padding:12px 15px;margin-top:10px;font-size:13.5px;color:#6b4d0d}
+.pit b{color:#8a5a06}
+.ask{
+  margin-top:18px;border:1px dashed #cbc4b4;border-radius:12px;padding:16px 18px;background:#fffdf7;
+}
+.ask-t{font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:4px}
+.ask-d{font-size:12.5px;color:var(--sub);margin-bottom:12px}
+
+/* ===== 错题本 ===== */
+.wrong-item{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff;margin-bottom:11px}
+.wrong-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.wrong-q{font-size:15px;line-height:1.8}
+.wrong-body{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line2);font-size:13.5px;color:var(--sub);display:none}
+.wrong-item.open .wrong-body{display:block}
+.empty{text-align:center;padding:48px 20px;color:var(--mute);font-size:14px}
+.empty b{display:block;font-family:var(--serif);font-size:17px;color:var(--sub);margin-bottom:6px}
+
+/* ===== 知识点 ===== */
+.kn-ch{border:1px solid var(--line);border-radius:13px;background:#fff;margin-bottom:12px;overflow:hidden}
+.kn-head{display:flex;align-items:center;gap:12px;padding:15px 18px;background:#fffdf9;border-bottom:1px solid transparent}
+.kn-ch.open .kn-head{border-bottom-color:var(--line2)}
+.kn-no{font-family:var(--serif);font-size:13px;color:#fff;background:var(--accent);width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex:0 0 24px}
+.kn-name{font-family:var(--serif);font-size:16px;font-weight:600;flex:1}
+.kn-body{padding:6px 18px 20px;display:none}
+.kn-ch.open .kn-body{display:block}
+.kp{padding:14px 0;border-bottom:1px dashed var(--line2)}
+.kp:last-child{border-bottom:none}
+.kp-t{font-weight:600;font-size:14.5px;margin-bottom:6px}
+.kp-d{font-size:13.8px;color:var(--sub);line-height:1.85}
+.formulas{display:flex;flex-wrap:wrap;gap:10px 22px;margin:8px 0 4px;padding:10px 12px;background:#fbfaf6;border-radius:9px;border:1px solid var(--line2)}
+.formulas .fd{overflow-x:auto}
+
+/* ===== AI 诊断 ===== */
+.field{margin-bottom:14px}
+.field>label{display:block;font-size:12.5px;color:var(--sub);margin-bottom:6px;letter-spacing:.3px}
+textarea,.inp{
+  width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:#fff;
+  font-family:var(--sans);font-size:14px;color:var(--ink);resize:vertical;line-height:1.7;
+}
+textarea:focus,.inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(58,86,196,.1)}
+.report{border:1px solid var(--line);border-radius:13px;background:#fff;padding:22px 24px;margin-top:16px}
+.report h3{font-family:var(--serif);font-size:17px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.rp-sec{margin-bottom:16px}
+.rp-sec:last-child{margin-bottom:0}
+.rp-t{font-size:12px;letter-spacing:1px;color:var(--mute);text-transform:uppercase;margin-bottom:7px}
+.rp-list{margin:0;padding-left:20px;font-size:14px}
+.rp-list li{margin-bottom:5px}
+.conf{display:inline-block;font-size:10.5px;padding:0 6px;border-radius:5px;background:#eef1fb;color:#3a4da0;margin-left:8px;vertical-align:1px}
+.conf.hi{background:var(--bad-soft);color:var(--bad)}
+.conf.mid{background:var(--warn-soft);color:var(--warn)}
+
+/* ===== 数据 ===== */
+.kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line2);font-size:13.5px}
+.kv:last-child{border:none}
+.kv b{font-weight:600;font-variant-numeric:tabular-nums}
+
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(12px);
+  background:#1d1c1a;color:#fff;padding:10px 18px;border-radius:10px;font-size:13.5px;
+  opacity:0;pointer-events:none;transition:.22s;z-index:99;max-width:80vw;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.clinic-back{
+  display:inline-flex;align-items:center;gap:6px;margin:0 4px 14px;padding:8px 11px;
+  border:1px solid var(--line);border-radius:9px;background:#fffdf9;
+  color:var(--sub);font-size:12.5px;line-height:1.3;
+}
+.clinic-back:hover{border-color:#cfc9bb;color:var(--ink)}
+
+@media (max-width:920px){
+  .app{flex-direction:column}
+  .side{width:100%;flex:none;height:auto;position:relative;flex-direction:column;padding:14px 14px 10px;border-right:none;border-bottom:1px solid var(--line)}
+  .side-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+  .nav-item{padding:7px 11px;white-space:nowrap;font-size:13.5px}
+  .brand{margin-bottom:12px}
+  .side-foot{display:none}
+  .topbar{padding:12px 18px}
+  .view{padding:20px 18px 56px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .krow .nm{width:104px;font-size:12.5px}
+  .qwrap{padding:20px 18px}
+  .clinic-back{align-self:flex-start;margin:0 0 8px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="brand-mark">∫</div>
+      <div>
+        <div class="brand-t">高数诊所</div>
+        <div class="brand-s">Calculus Clinic</div>
+      </div>
+    </div>
+    <a class="clinic-back" href="projects.html" aria-label="返回明宗江的个人作品集">← 返回作品集</a>
+    <div class="side-nav" id="nav"></div>
+    <div class="side-foot" id="sidefoot"></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="tb-title" id="tbTitle">首页</div>
+        <div class="tb-sub" id="tbSub">大一高等数学 · 错题诊断与专项练习</div>
+      </div>
+      <div class="tb-right" id="tbRight"></div>
+    </header>
+    <div class="view" id="view"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   高数诊所 —— 单页应用
+   结构：① 数学引擎 ② 内容数据 ③ 存储 ④ 视图 ⑤ 交互
+   ========================================================= */
+
+/* ---------- ① 数学表达式引擎 ---------- */
+const FN_TABLE = {
+  sin: Math.sin, cos: Math.cos, tan: Math.tan,
+  cot: x => 1 / Math.tan(x), sec: x => 1 / Math.cos(x), csc: x => 1 / Math.sin(x),
+  asin: Math.asin, acos: Math.acos, atan: Math.atan,
+  ln: Math.log, log: Math.log, lg: x => Math.log10(x),
+  sqrt: Math.sqrt, abs: Math.abs, exp: Math.exp,
+  sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh
+};
+const FN_NAMES = Object.keys(FN_TABLE).sort((a, b) => b.length - a.length);
+const CONS_TABLE = { pi: Math.PI, e: Math.E };
+
+function mathNormalize(raw) {
+  if (raw === null || raw === undefined) return '';
+  let t = String(raw).trim();
+  if (!t) return '';
+  t = t.replace(/[（]/g, '(').replace(/[）]/g, ')').replace(/[，,]/g, '')
+       .replace(/[。；;]/g, '')
+       .replace(/[＋]/g, '+').replace(/[－—−–]/g, '-')
+       .replace(/[×·∗]/g, '*').replace(/[÷]/g, '/')
+       .replace(/π/g, 'pi').replace(/√/g, 'sqrt')
+       .replace(/\s+/g, '');
+  t = t.replace(/^y\s*=\s*/i, '').replace(/^f\s*\(x\)\s*=\s*/i, '');
+  t = t.replace(/\+\s*C$/i, '').replace(/\+c$/i, '');
+  t = t.replace(/(\d)([a-zA-Z])/g, '$1*$2');
+  t = t.replace(/\)([a-zA-Z0-9])/g, ')*$1');
+  const fnAlt = FN_NAMES.join('|');
+  t = t.replace(new RegExp('(' + fnAlt + ')([a-zA-Z0-9])', 'gi'), '$1($2');
+  // 补齐括号
+  let open = 0;
+  for (const ch of t) { if (ch === '(') open++; else if (ch === ')') open--; }
+  if (open > 0) t += ')'.repeat(open);
+  return t;
+}
+
+function mathTokenize(src) {
+  const out = [];
+  let i = 0;
+  while (i < src.length) {
+    const c = src[i];
+    if (c === ' ') { i++; continue; }
+    if (/[0-9.]/.test(c)) {
+      let j = i;
+      while (j < src.length && /[0-9.]/.test(src[j])) j++;
+      const num = parseFloat(src.slice(i, j));
+      if (!isFinite(num)) throw new Error('数字格式有问题');
+      out.push({ t: 'num', v: num });
+      i = j; continue;
+    }
+    if (/[a-zA-Z]/.test(c)) {
+      const lower = src.slice(i).toLowerCase();
+      let fn = null;
+      for (const name of FN_NAMES) {
+        if (lower.startsWith(name) && src[i + name.length] === '(') { fn = name; break; }
+      }
+      if (fn) { out.push({ t: 'fn', v: fn }); i += fn.length; continue; }
+      if (lower.startsWith('pi')) { out.push({ t: 'const', v: Math.PI }); i += 2; continue; }
+      if (c === 'e') { out.push({ t: 'const', v: Math.E }); i++; continue; }
+      out.push({ t: 'var', v: c });
+      i++; continue;
+    }
+    if ('+-*/^()'.includes(c)) { out.push({ t: c }); i++; continue; }
+    throw new Error('认不出的符号：' + c);
+  }
+  return out;
+}
+
+function mathParse(tokens) {
+  let pos = 0;
+  const peek = () => tokens[pos];
+  function eat(t) {
+    if (!peek() || peek().t !== t) throw new Error('括号或运算符不配对');
+    pos++;
+  }
+  function E() {
+    let n = T();
+    while (peek() && (peek().t === '+' || peek().t === '-')) {
+      const op = tokens[pos++].t;
+      const l = n, r = T();
+      n = op === '+' ? s => l(s) + r(s) : s => l(s) - r(s);
+    }
+    return n;
+  }
+  function T() {
+    let n = U();
+    for (;;) {
+      const p = peek();
+      if (!p) break;
+      if (p.t === '*' || p.t === '/') {
+        pos++;
+        const l = n, r = U();
+        n = p.t === '*' ? s => l(s) * r(s) : s => l(s) / r(s);
+      } else if (p.t === 'num' || p.t === 'var' || p.t === 'fn' || p.t === '(' || p.t === 'const') {
+        const l = n, r = U();
+        n = s => l(s) * r(s);
+      } else break;
+    }
+    return n;
+  }
+  function U() {
+    const p = peek();
+    if (p && p.t === '-') { pos++; const r = U(); return s => -r(s); }
+    if (p && p.t === '+') { pos++; return U(); }
+    return P();
+  }
+  function P() {
+    const base = A();
+    if (peek() && peek().t === '^') { pos++; const ex = U(); return s => Math.pow(base(s), ex(s)); }
+    return base;
+  }
+  function A() {
+    const p = peek();
+    if (!p) throw new Error('表达式不完整');
+    if (p.t === 'num') { pos++; const v = p.v; return () => v; }
+    if (p.t === 'const') { pos++; const v = p.v; return () => v; }
+    if (p.t === '(') { pos++; const n = E(); eat(')'); return n; }
+    if (p.t === 'fn') { pos++; eat('('); const arg = E(); eat(')'); const f = FN_TABLE[p.v]; return s => f(arg(s)); }
+    if (p.t === 'var') { pos++; const name = p.v; return s => s[name]; }
+    throw new Error('表达式不完整');
+  }
+  const fn = E();
+  if (pos < tokens.length) throw new Error('末尾有多余内容');
+  return fn;
+}
+
+function mathCompile(raw) {
+  const src = mathNormalize(raw);
+  if (!src) throw new Error('空表达式');
+  const tokens = mathTokenize(src);
+  const fn = mathParse(tokens);
+  const vars = [];
+  tokens.forEach(tk => { if (tk.t === 'var' && !vars.includes(tk.v)) vars.push(tk.v); });
+  return { fn, vars, src };
+}
+
+/* 三组采样值：混合、全正、全负。用于兼容 ln x、x^x 这类定义域受限的答案 */
+const SAMPLE_SETS = [
+  [-3.42, -2.66, -1.87, -1.23, -0.77, -0.34, 0.41, 0.92, 1.47, 2.31, 2.94, 3.71],
+  [0.31, 0.57, 0.83, 1.19, 1.61, 2.27, 3.13],
+  [-0.31, -0.57, -0.83, -1.19, -1.61, -2.27, -3.13]
+];
+
+function mathSamples(vals, vars) {
+  const n = vals.length, pts = [];
+  for (let i = 0; i < n; i++) {
+    const s = {};
+    vars.forEach((v, j) => { s[v] = vals[(i * 5 + j * 3) % n] + i * 0.0117; });
+    pts.push(s);
+  }
+  return pts;
+}
+
+function countMatch(pts, fa, fb) {
+  let valid = 0, same = 0;
+  const pairs = [];
+  for (const s of pts) {
+    let va, vb;
+    try { va = fa(s); } catch (e) { continue; }
+    try { vb = fb(s); } catch (e) { continue; }
+    if (!isFinite(va) || !isFinite(vb)) continue;
+    if (Math.abs(va) > 1e8 || Math.abs(vb) > 1e8) continue;
+    valid++;
+    pairs.push([va, vb]);
+    if (Math.abs(va - vb) <= 1e-6 * Math.max(1, Math.abs(vb))) same++;
+  }
+  return { valid, same, pairs };
+}
+
+function mathIsConst(c) { return c.vars.length === 0; }
+function mathValue(c) { return c.fn({}); }
+
+/* 比较两个表达式是否等价：常数比对（容差宽） / 函数在多点采样比对（严格） */
+function mathEqual(a, b) {
+  if (mathIsConst(a) && mathIsConst(b)) {
+    const va = mathValue(a), vb = mathValue(b);
+    if (!isFinite(va) || !isFinite(vb)) return false;
+    return Math.abs(va - vb) <= Math.max(1e-3, Math.abs(vb) * 1e-3);
+  }
+  const vars = Array.from(new Set([...a.vars, ...b.vars]));
+  for (const vals of SAMPLE_SETS) {
+    const r = countMatch(mathSamples(vals, vars), a.fn, b.fn);
+    if (r.valid >= 5) return r.same === r.valid;
+  }
+  return false;
+}
+
+/* 数值差异诊断：返回线索对象（用于生成错因报告） */
+function mathDiff(user, ref) {
+  const vars = Array.from(new Set([...user.vars, ...ref.vars]));
+  let pairs = [], best = 0;
+  for (const vals of SAMPLE_SETS) {
+    const r = countMatch(mathSamples(vals, vars), user.fn, ref.fn);
+    if (r.valid > best) { best = r.valid; pairs = r.pairs; }
+  }
+  if (pairs.length < 4) return { kind: 'unknown', note: '这个答案在常用取值范围内几乎无定义，无法与标准答案数值比对' };
+
+  const near = (xs, target) => xs.every(x => Math.abs(x - target) <= 2e-3 * Math.max(1, Math.abs(target)));
+
+  // 常数倍关系
+  const ratios = pairs.filter(p => Math.abs(p[1]) > 1e-4).map(p => p[0] / p[1]);
+  if (ratios.length >= 4) {
+    const r0 = ratios[0];
+    if (Math.abs(r0) < 1e-3) return { kind: 'zero', note: '你的答案是 0，说明关键的一项被抵消掉了：最常见于等价无穷小在加减法中误用，或漏乘了某一项' };
+    if (near(ratios, r0)) {
+      if (Math.abs(r0 + 1) < 2e-3) return { kind: 'sign', note: '符号差一个负号，整体多乘了 −1（检查求导、移项、积分下限代入）' };
+      if (Math.abs(r0 - 1) > 2e-3) return { kind: 'scale', factor: r0, note: '整体是正确结果的 ' + fmtNum(r0) + ' 倍' };
+    }
+  }
+  // 常数项差异
+  const offsets = pairs.map(p => p[0] - p[1]);
+  const o0 = offsets[0];
+  if (near(offsets, o0)) return { kind: 'offset', offset: o0, note: '与正确结果相差一个常数 ' + fmtNum(o0) + '（常见于不定积分常数、或漏掉某项）' };
+  // 平方 / 倒数 / 相反倒数
+  if (pairs.every(p => Math.abs(p[0] - p[1] * p[1]) <= 1e-3 * Math.max(1, Math.abs(p[1] * p[1]))))
+    return { kind: 'square', note: '你的结果是正确结果的平方，可能多乘了一次' };
+  if (pairs.every(p => Math.abs(p[0] * p[1] - 1) <= 1e-3))
+    return { kind: 'reciprocal', note: '你的结果是正确结果的倒数，分子分母写反了' };
+  return { kind: 'diff', note: '结果与正确值在多个点上都不一致，不只是符号或系数问题' };
+}
+
+function fmtNum(x) {
+  if (!isFinite(x)) return String(x);
+  if (Math.abs(x - Math.round(x)) < 1e-9) return String(Math.round(x));
+  return String(Math.round(x * 1000) / 1000);
+}
+
+/* ---------- ② 内容数据 ---------- */
+const CHAPTERS = [
+  {
+    id: 'limits', name: '函数与极限', short: '极限',
+    points: [
+      {
+        t: '极限的四则运算与存在性',
+        d: '极限存在才能拆开算。若两个极限都存在，则和差积商的极限等于极限的和差积商（分母极限不为 0）。遇到 ∞−∞、0·∞、∞/∞ 这类未定式，先化成 0/0 或 ∞/∞ 再处理。',
+        f: ['\\lim_{x\\to a}[f(x)\\pm g(x)]=\\lim f\\pm\\lim g', '\\lim \\frac{f}{g}=\\frac{\\lim f}{\\lim g}\\ (\\lim g\\neq 0)'],
+        pit: '没验证存在性就直接拆成两项相加，是最常见的扣分点。'
+      },
+      {
+        t: '两个重要极限',
+        d: '第一重要极限处理三角函数除以自变量，第二重要极限处理 1^∞ 型。1^∞ 型统一用 e 的指数形式化简最稳。',
+        f: ['\\lim_{x\\to 0}\\frac{\\sin x}{x}=1', '\\lim_{x\\to\\infty}\\left(1+\\frac{1}{x}\\right)^x=e', '\\lim_{x\\to 0}(1+x)^{\\frac{1}{x}}=e'],
+        pit: '1^∞ 型不能直接把底数当 1、指数当 ∞，必须化成 e 的形式。'
+      },
+      {
+        t: '等价无穷小替换',
+        d: 'x→0 时 sin x ~ x，tan x ~ x，arcsin x ~ x，ln(1+x) ~ x，e^x − 1 ~ x，1 − cos x ~ x²/2，(1+x)^α − 1 ~ αx。只能对乘除因子替换，加减项内部替换会丢高阶项。',
+        f: ['\\sin x\\sim x,\\ \\tan x\\sim x,\\ \\ln(1+x)\\sim x', '1-\\cos x\\sim \\frac{x^2}{2}', 'e^x-1\\sim x'],
+        pit: '加减法里用等价无穷小替换（如 tan x − sin x 里各自换 x）会得到 0，但真实极限是 1/2。'
+      },
+      {
+        t: '连续与间断点',
+        d: 'f 在 x₀ 连续要同时满足：有定义、极限存在、极限等于函数值。间断点分第一类（左右极限都存在：可去、跳跃）与第二类（至少一侧不存在：无穷、振荡）。',
+        f: ['\\lim_{x\\to x_0}f(x)=f(x_0)'],
+        pit: '可去间断点与"没有定义"是两件事：可去间断点是极限存在但不等或未定义。'
+      },
+      {
+        t: '无穷小的比较',
+        d: '同阶、高阶、低阶看比值极限；等价无穷小是同阶里比值为 1 的特例。等价无穷小常用于"把复杂因子换成简单因子"，但替换后必须仍是乘除关系。',
+        f: ['\\lim\\frac{\\beta}{\\alpha}=0 \\Rightarrow \\beta=o(\\alpha)'],
+        pit: '等价无穷小不能相加替换，也不适合处理需要保留二阶项的题目。'
+      }
+    ]
+  },
+  {
+    id: 'deriv', name: '导数与微分', short: '导数',
+    points: [
+      {
+        t: '导数的定义与可导性',
+        d: '导数是差商的极限。判断分段函数在分界点是否可导，必须分别算左右导数并比较；可导必连续，连续不一定可导。',
+        f: ['f\'(x_0)=\\lim_{\\Delta x\\to 0}\\frac{f(x_0+\\Delta x)-f(x_0)}{\\Delta x}'],
+        pit: '用求导公式直接把分界点代进去，跳过了"是否可导"的判断。'
+      },
+      {
+        t: '复合函数求导（链式法则）',
+        d: '由外向内逐层求导再相乘。层数多时先写清楚 y=f(u)、u=g(x) 的链条，避免漏乘。',
+        f: ['[f(g(x))]\'=f\'(g(x))\\cdot g\'(x)'],
+        pit: 'sin(2x) 求导只写 cos(2x)，漏乘内层导数 2。'
+      },
+      {
+        t: '常用导数公式',
+        d: '这 12 个公式必须张口就来，考试几乎每题都要用。',
+        f: ['(x^\\alpha)\'=\\alpha x^{\\alpha-1}', '(\\sin x)\'=\\cos x', '(\\cos x)\'=-\\sin x', '(\\tan x)\'=\\sec^2 x', '(\\ln x)\'=\\frac1x', '(e^x)\'=e^x', '(a^x)\'=a^x\\ln a', '(\\arctan x)\'=\\frac{1}{1+x^2}', '(\\arcsin x)\'=\\frac{1}{\\sqrt{1-x^2}}'],
+        pit: '(ln x)\' 与 (a^x)\' 经常记反；arctan 的分母是 1+x² 不是 1−x²。'
+      },
+      {
+        t: '隐函数与参数方程求导',
+        d: '隐函数：两边对 x 求导，把 y 看成 x 的函数，再解出 y′。参数方程：dy/dx = (dy/dt)/(dx/dt)。',
+        f: ['x^2+y^2=1\\Rightarrow y\'=-\\frac{x}{y}', '\\frac{dy}{dx}=\\frac{\\varphi\'(t)}{\\psi\'(t)}'],
+        pit: '隐函数求导时把 y 当常数处理，导致 y′ 项整个丢掉。'
+      },
+      {
+        t: '微分与线性近似',
+        d: '微分 dy = f′(x)dx 是增量 Δy 的线性主部，可用于近似计算 f(x₀+Δx) ≈ f(x₀) + f′(x₀)Δx。',
+        f: ['dy=f\'(x)dx', 'f(x_0+\\Delta x)\\approx f(x_0)+f\'(x_0)\\Delta x'],
+        pit: '把 dy 与 Δy 当成完全相同；实际相差一个高阶无穷小。'
+      }
+    ]
+  },
+  {
+    id: 'mvt', name: '微分中值定理与导数应用', short: '中值定理',
+    points: [
+      {
+        t: '三大中值定理',
+        d: '罗尔：闭区间连续、开区间可导、两端相等 ⇒ 存在 ξ 使 f′(ξ)=0。拉格朗日：去掉两端相等条件，结论变成 f′(ξ)=[f(b)−f(a)]/(b−a)。柯西：两个函数的比值形式。',
+        f: ['f\'(\\xi)=\\frac{f(b)-f(a)}{b-a}', '\\frac{f\'(\\xi)}{g\'(\\xi)}=\\frac{f(b)-f(a)}{g(b)-g(a)}'],
+        pit: '用之前不检查三个条件，尤其是"闭区间连续"这条最容易被跳过。'
+      },
+      {
+        t: '单调性与极值',
+        d: 'f′>0 增、f′<0 减。极值可疑点：驻点（f′=0）与不可导点。第一充分条件看左右两侧符号变化，第二充分条件看 f″(x₀) 的符号（f″<0 极大，f″>0 极小）。',
+        f: ['f\'\'(x_0)<0\\Rightarrow 极大值', 'f\'\'(x_0)>0\\Rightarrow 极小值'],
+        pit: '把驻点直接当极值点；f′(x₀)=0 只是必要条件。'
+      },
+      {
+        t: '凹凸性与拐点',
+        d: 'f″>0 凹（开口向上、曲线在切线上方），f″<0 凸。拐点是凹凸性改变的点，要求 f″ 在该点两侧异号，且该点有定义。',
+        f: ['f\'\'(x)>0\\Rightarrow 凹', 'f\'\'(x)<0\\Rightarrow 凸'],
+        pit: '把 f″=0 的点都算拐点，没有验证两侧符号是否改变。'
+      },
+      {
+        t: '洛必达法则',
+        d: '仅用于 0/0 或 ∞/∞ 型，且要求分子分母在去心邻域可导、分母导数不为 0、导数之比的极限存在（或为 ∞）。其它型先化成这两型。',
+        f: ['\\lim\\frac{f}{g}=\\lim\\frac{f\'}{g\'}\\quad(0/0,\\ \\infty/\\infty)'],
+        pit: '对 1^∞、0·∞、∞−∞ 直接硬套洛必达；或套完发现分子分母导数之比不存在就下结论。'
+      },
+      {
+        t: '最值与渐近线',
+        d: '闭区间最值：比较所有驻点、不可导点与端点的函数值。渐近线分三类：水平（x→∞ 极限为常数）、垂直（x→a 时函数→∞）、斜渐近线 y=kx+b，k=lim f(x)/x，b=lim[f(x)−kx]。',
+        f: ['k=\\lim_{x\\to\\infty}\\frac{f(x)}{x},\\ b=\\lim_{x\\to\\infty}[f(x)-kx]'],
+        pit: '只算 k 忘记算 b；或把"函数值趋于某常数"误当成斜渐近线。'
+      }
+    ]
+  },
+  {
+    id: 'intindef', name: '不定积分', short: '不定积分',
+    points: [
+      {
+        t: '原函数与不定积分',
+        d: 'F′ = f 称 F 为 f 的原函数，不定积分是一族原函数，必须写 +C。连续函数一定有原函数。',
+        f: ['\\int f(x)dx=F(x)+C'],
+        pit: '漏写 +C 是最高频错误，尤其在大题最后一步。'
+      },
+      {
+        t: '基本积分表（必背）',
+        d: '幂函数、指数、三角、反三角共十几条，建议按"幂—指—三—反"分组记忆，配套导数表对照记。',
+        f: ['\\int x^\\alpha dx=\\frac{x^{\\alpha+1}}{\\alpha+1}+C\\ (\\alpha\\neq-1)', '\\int\\frac{dx}{x}=\\ln|x|+C', '\\int e^x dx=e^x+C', '\\int\\cos x\\,dx=\\sin x+C', '\\int\\frac{dx}{1+x^2}=\\arctan x+C', '\\int\\sec^2x\\,dx=\\tan x+C'],
+        pit: '∫dx/x 写成 ln x 而不是 ln|x|；∫x^α 忘记 α=−1 的例外。'
+      },
+      {
+        t: '第一类换元（凑微分）',
+        d: '把被积表达式的一部分凑成 du，如 ∫f(φ(x))φ′(x)dx = ∫f(u)du。核心是识别"内层函数的导数是否已在旁边"',
+        f: ['\\int f(\\varphi(x))\\varphi\'(x)dx=\\int f(u)du'],
+        pit: '凑微分后忘记把 u 换回 x；或凑错了内层函数。'
+      },
+      {
+        t: '第二类换元（三角代换）',
+        d: '见到 √(a²−x²) 设 x=a sin t，√(a²+x²) 设 x=a tan t，√(x²−a²) 设 x=a sec t；代换后记得回代到 x。',
+        f: ['\\sqrt{a^2-x^2}\\Rightarrow x=a\\sin t'],
+        pit: '三角代换后不回代，答案留在 t 上。'
+      },
+      {
+        t: '分部积分',
+        d: '∫u dv = uv − ∫v du。u 的选取顺序口诀"反、对、幂、三、指"，越靠前越适合当 u。',
+        f: ['\\int u\\,dv=uv-\\int v\\,du'],
+        pit: 'u 与 dv 选反，导致越积越复杂；或第二次分部后忘记把原积分移项求解。'
+      }
+    ]
+  },
+  {
+    id: 'intdef', name: '定积分及其应用', short: '定积分',
+    points: [
+      {
+        t: '定积分的性质',
+        d: '线性、区间可加、保号性、估值定理、绝对值不等式。定积分是一个数，与积分变量记号无关。',
+        f: ['\\int_a^b f=\\int_a^c f+\\int_c^b f', '\\left|\\int_a^b f\\right|\\le\\int_a^b|f|'],
+        pit: '把定积分当成函数；上下限代入顺序写反导致符号错。'
+      },
+      {
+        t: '牛顿—莱布尼茨公式',
+        d: '只要 f 在 [a,b] 连续且 F 是 f 的原函数，就有 ∫ₐᵇf = F(b) − F(a)。这是定积分计算的主通道。',
+        f: ['\\int_a^b f(x)dx=F(b)-F(a)'],
+        pit: '区间内有瑕点（如 ∫₋₁¹ dx/x²）时不能直接用，必须按反常积分处理。'
+      },
+      {
+        t: '换元与分部积分（定积分版）',
+        d: '定积分换元必须同时换上下限，换完不必回代；也可以直接用对称性：奇函数在对称区间积分为 0，偶函数为 2 倍。',
+        f: ['\\int_a^b f(\\varphi(t))\\varphi\'(t)dt=\\int_{\\alpha}^{\\beta}f(u)du'],
+        pit: '换元后仍用原来的 x 的上下限代入，结果必错。'
+      },
+      {
+        t: '变上限积分函数',
+        d: 'Φ(x)=∫ₐˣ f(t)dt，则 Φ′(x)=f(x)（f 连续）。若上限是复合函数，还要乘上限的导数。',
+        f: ['\\frac{d}{dx}\\int_a^x f(t)dt=f(x)', '\\frac{d}{dx}\\int_a^{\\varphi(x)}f(t)dt=f(\\varphi(x))\\varphi\'(x)'],
+        pit: '上限是 x² 时忘记乘 2x；被积函数含 x 时不能直接套公式，要先换元或拆分。'
+      },
+      {
+        t: '几何应用：面积、体积、弧长',
+        d: '面积用"上减下"再积分；旋转体体积绕 x 轴用 π∫y²dx，绕 y 轴用 2π∫x·y dx（柱壳法）。',
+        f: ['A=\\int_a^b[f(x)-g(x)]dx', 'V_x=\\pi\\int_a^b y^2dx', 'V_y=2\\pi\\int_a^b x\\,y\\,dx'],
+        pit: '求面积不先判断谁在上方，直接拿绝对值硬算；两曲线交点没求就定上下限。'
+      }
+    ]
+  },
+  {
+    id: 'ode', name: '常微分方程', short: '微分方程',
+    points: [
+      {
+        t: '可分离变量方程',
+        d: '形如 dy/dx = f(x)g(y)，把含 y 的移到左边、含 x 的移到右边再积分。',
+        f: ['\\frac{dy}{g(y)}=f(x)dx'],
+        pit: '分离时把 g(y) 当常数移项；或忘记由初始条件定常数 C。'
+      },
+      {
+        t: '一阶线性方程',
+        d: '标准形 y′ + P(x)y = Q(x)，通解用积分因子 e^{∫P dx}，公式直接套但要先化成标准形。',
+        f: ['y=e^{-\\int Pdx}\\left(\\int Q e^{\\int Pdx}dx+C\\right)'],
+        pit: '没有先化成标准形（y′ 系数必须是 1）就代公式。'
+      },
+      {
+        t: '二阶常系数齐次方程',
+        d: '特征方程 r²+pr+q=0。两相异实根：C₁e^{r₁x}+C₂e^{r₂x}；重根：(C₁+C₂x)e^{rx}；共轭复根 α±βi：e^{αx}(C₁cos βx+C₂sin βx)。',
+        f: ['r^2+pr+q=0'],
+        pit: '共轭复根时把 sin 与 cos 的系数写反，或忘记乘 e^{αx}。'
+      },
+      {
+        t: '初始条件与特解',
+        d: '通解含任意常数，n 阶方程有 n 个；代入 y(x₀)=y₀、y′(x₀)=y₀′ 定出常数得到特解。',
+        f: ['y(x_0)=y_0,\\ y\'(x_0)=y_0\''],
+        pit: '只代一个条件就下结论；或把通解当特解交卷。'
+      }
+    ]
+  }
+];
+
+/* 题库：ans 为可解析表达式时自动按数值比对；o 为选项（choice 型） */
+const QUESTIONS = [
+  /* --- 函数与极限 --- */
+  { id: 'L1', ch: 'limits', d: 1, q: '求 $\\lim\\limits_{x\\to 0}\\dfrac{\\sin 3x}{x}$', ans: '3', exp: '$\\sin 3x\\sim 3x$，原式 $=\\lim 3x/x=3$。', pit: '不要写成 0：分母与分子同阶，比值是常数。' },
+  { id: 'L2', ch: 'limits', d: 1, q: '求 $\\lim\\limits_{x\\to\\infty}\\dfrac{2x^2+3x-1}{x^2-x+2}$', ans: '2', exp: '同除以 $x^2$，得 $\\dfrac{2+3/x-1/x^2}{1-1/x+2/x^2}\\to 2$。', pit: '只看最高次项系数比即可，别真的逐项算。' },
+  { id: 'L3', ch: 'limits', d: 2, q: '求 $\\lim\\limits_{x\\to 0}\\dfrac{1-\\cos x}{x^2}$', ans: '1/2', exp: '$1-\\cos x\\sim \\dfrac{x^2}{2}$，故极限为 $\\dfrac12$。', pit: '用等价无穷小时 $1-\\cos x$ 整体替换，不能把它拆成 $1-1$。' },
+  { id: 'L4', ch: 'limits', d: 2, q: '求 $\\lim\\limits_{x\\to 0}\\dfrac{e^x-1-x}{x^2}$', ans: '1/2', exp: '泰勒展开 $e^x=1+x+\\dfrac{x^2}{2}+o(x^2)$，代入得 $\\dfrac12$。', pit: '这里不能用 $e^x-1\\sim x$，因为减掉 x 后需要二阶项。' },
+  { id: 'L5', ch: 'limits', d: 2, q: '求 $\\lim\\limits_{x\\to\\infty}\\left(1+\\dfrac{2}{x}\\right)^{x}$', ans: 'e^2', exp: '化成 $\\left[\\left(1+\\dfrac{2}{x}\\right)^{x/2}\\right]^{2}\\to e^{2}$。', pit: '$1^\\infty$ 型不能直接得 1。' },
+  { id: 'L6', ch: 'limits', d: 2, q: '求 $\\lim\\limits_{x\\to 0}\\dfrac{\\tan x-\\sin x}{x^3}$', ans: '1/2', exp: '$\\tan x-\\sin x=\\tan x(1-\\cos x)\\sim x\\cdot\\dfrac{x^2}{2}=\\dfrac{x^3}{2}$。', pit: '若分别替换成 $x-x=0$ 就错了，这正是加减替换的典型陷阱。' },
+  { id: 'L7', ch: 'limits', d: 1, q: '函数 $f(x)=\\dfrac{x^2-1}{x-1}$ 在 $x=1$ 处属于哪种间断点？', o: ['可去间断点', '跳跃间断点', '无穷间断点', '连续点'], a: 0, exp: '$f(x)=x+1\\ (x\\neq1)$，$\\lim\\limits_{x\\to1}f=2$ 存在但与定义无关，是可去间断点。', pit: '不要因为"分子分母都为零"就判成无穷间断点。' },
+  { id: 'L8', ch: 'limits', d: 2, q: '求 $\\lim\\limits_{x\\to\\infty}x\\sin\\dfrac{1}{x}$', ans: '1', exp: '令 $t=\\dfrac1x$，原式 $=\\lim\\limits_{t\\to0}\\dfrac{\\sin t}{t}=1$。', pit: '直接说 $\\sin(1/x)\\to0$ 再乘 ∞ 得 0 是错的。' },
+  { id: 'L9', ch: 'limits', d: 1, q: '求 $\\lim\\limits_{x\\to 0}\\dfrac{\\ln(1+2x)}{x}$', ans: '2', exp: '$\\ln(1+2x)\\sim 2x$，故极限为 2。', pit: '写成 $\\ln(1+2x)\\sim \\ln(1+x)\\sim x$ 会漏掉系数 2。' },
+  { id: 'L10', ch: 'limits', d: 2, q: '求 $\\lim\\limits_{x\\to 1}\\dfrac{x^3-1}{x-1}$', ans: '3', exp: '因式分解 $x^3-1=(x-1)(x^2+x+1)$，约分后代入得 3。', pit: '不要直接代入得 $0/0$ 就停手。' },
+  { id: 'L11', ch: 'limits', d: 3, q: '设 $f(x)=\\begin{cases}\\dfrac{1-\\cos x}{x^2},&x\\neq0\\\\ a,&x=0\\end{cases}$ 在 $x=0$ 处连续，求 $a$。', ans: '1/2', exp: '连续要求 $a=\\lim\\limits_{x\\to0}f(x)=\\dfrac12$。', pit: '忘记"连续"意味着极限值等于函数值。' },
+
+  /* --- 导数与微分 --- */
+  { id: 'D1', ch: 'deriv', d: 1, q: '求 $y=x^3+2x$ 的导数。', ans: '3x^2+2', exp: '逐项求导：$(x^3)\'=3x^2$，$(2x)\'=2$。', pit: '常数项求导为 0，别把 2 写成 2x。' },
+  { id: 'D2', ch: 'deriv', d: 1, q: '求 $y=\\sin 2x$ 的导数。', ans: '2cos(2x)', exp: '链式法则：外导 $\\cos 2x$ 乘内导 2。', pit: '只写 $\\cos 2x$ 是漏乘内层导数。' },
+  { id: 'D3', ch: 'deriv', d: 2, q: '求 $y=\\ln(x^2+1)$ 的导数。', ans: '2x/(x^2+1)', exp: '外导 $\\dfrac{1}{x^2+1}$ 乘内导 $2x$。', pit: '把内层导数漏掉写成 $\\dfrac{1}{x^2+1}$。' },
+  { id: 'D4', ch: 'deriv', d: 2, q: '求 $y=xe^x$ 的导数。', ans: '(1+x)*e^x', exp: '乘积法则：$e^x+xe^x=(1+x)e^x$。', pit: '误用 $(uv)\'=u\'v\'$ 写成 $e^x$。' },
+  { id: 'D5', ch: 'deriv', d: 1, q: '求 $y=\\arctan x$ 在 $x=1$ 处的导数值。', ans: '1/2', exp: '$y\'=\\dfrac{1}{1+x^2}$，代入 $x=1$ 得 $\\dfrac12$。', pit: '记成 $\\dfrac{1}{1-x^2}$（那是 arctanh）。' },
+  { id: 'D6', ch: 'deriv', d: 3, q: '求 $y=x^x\\ (x>0)$ 的导数。', ans: 'x^x*(ln(x)+1)', exp: '取对数 $\\ln y=x\\ln x$，两边求导得 $\\dfrac{y\'}{y}=\\ln x+1$。', pit: '把 $x^x$ 当成幂函数用 $x\\cdot x^{x-1}$，指数也是变量时不能用幂函数公式。' },
+  { id: 'D7', ch: 'deriv', d: 2, q: '求由 $x^2+y^2=1$ 确定的隐函数 $y$ 的导数 $y\'$。', ans: '-x/y', exp: '两边对 x 求导：$2x+2yy\'=0$，故 $y\'=-x/y$。', pit: '把 $y^2$ 求导写成 $2y$，漏掉 $y\'$。' },
+  { id: 'D8', ch: 'deriv', d: 2, q: '求 $y=e^{2x}\\cos x$ 的导数。', ans: 'e^(2x)*(2cos(x)-sin(x))', exp: '乘积法则 + 链式：$2e^{2x}\\cos x-e^{2x}\\sin x$。', pit: '第一项的系数 2 容易漏。' },
+  { id: 'D9', ch: 'deriv', d: 1, q: '$y=x^2$ 在 $x=1$ 处，当 $\\Delta x=0.1$ 时微分 $dy=$', ans: '0.2', exp: '$dy=y\'dx=2x\\cdot dx=2\\cdot1\\cdot0.1=0.2$。', pit: '把 $\\Delta y$ 与 $dy$ 混淆：$\\Delta y=0.21$。' },
+  { id: 'D10', ch: 'deriv', d: 1, q: '曲线 $y=\\sqrt{x}$ 在 $x=4$ 处切线的斜率是？', ans: '1/4', exp: '$y\'=\\dfrac{1}{2\\sqrt x}$，在 $x=4$ 时为 $\\dfrac14$。', pit: '把 $\\sqrt x$ 的导数记成 $\\dfrac{1}{\\sqrt x}$。' },
+
+  /* --- 中值定理与导数应用 --- */
+  { id: 'M1', ch: 'mvt', d: 1, q: '罗尔定理的三个条件是？', o: ['闭区间连续、开区间可导、两端函数值相等', '开区间连续、闭区间可导、两端函数值相等', '闭区间连续、闭区间可导、存在驻点', '只要函数有零点即可'], a: 0, exp: '闭区间连续 + 开区间可导 + f(a)=f(b)。', pit: '"闭区间连续"和"开区间可导"必须一一对应，不能写反。' },
+  { id: 'M2', ch: 'mvt', d: 1, q: '$f(x)=x^3-3x$ 的单调递减区间是？', o: ['$(-1,1)$', '$(-\\infty,-1)$', '$(1,+\\infty)$', '$(-\\infty,+\\infty)$'], a: 0, exp: '$f\'=3x^2-3=3(x-1)(x+1)<0$ 得 $-1<x<1$。', pit: '区间开闭写错，单调性用开区间表示即可。' },
+  { id: 'M3', ch: 'mvt', d: 2, q: '$f(x)=x^3-3x$ 的极大值是？', ans: '2', exp: '$f\'=0$ 得 $x=\\pm1$；$x=-1$ 处由增转减，$f(-1)=2$ 为极大值。', pit: '把 $x=1$ 处的极小值 $-2$ 当极大值。' },
+  { id: 'M4', ch: 'mvt', d: 2, q: '曲线 $y=x^3-3x^2+2$ 的拐点是？', o: ['$(1,0)$', '$(0,2)$', '$(2,-2)$', '$(1,2)$'], a: 0, exp: '$y\'\'=6x-6$，$x=1$ 两侧异号，$y(1)=0$。', pit: '只解 $y\'\'=0$ 不验证两侧是否异号。' },
+  { id: 'M5', ch: 'mvt', d: 1, q: '$f(x)=x+\\dfrac1x\\ (x>0)$ 的最小值是？', ans: '2', exp: '$f\'=1-\\dfrac{1}{x^2}=0$ 得 $x=1$，$f(1)=2$。', pit: '忽略"x>0"条件，把 $x=-1$ 也算进来。' },
+  { id: 'M6', ch: 'mvt', d: 2, q: '求 $y=x-\\ln x$ 的极小值。', ans: '1', exp: '$y\'=1-\\dfrac1x=0$ 得 $x=1$，$y(1)=1$，且由减转增为极小。', pit: '把 $x=1$ 的极小值与"最小值为 1"混用；在 $(0,1)$ 上递减所以要说明。' },
+  { id: 'M7', ch: 'mvt', d: 2, q: '曲线 $y=\\dfrac{x^2+1}{x}$ 的斜渐近线是？', o: ['$y=x$', '$y=x+1$', '$y=\\dfrac1x$', '没有斜渐近线'], a: 0, exp: '$k=\\lim\\dfrac{y}{x}=\\lim\\dfrac{x^2+1}{x^2}=1$，$b=\\lim(y-x)=\\lim\\dfrac1x=0$。', pit: '只算 k 忘算 b，或把 $x=0$ 的竖直渐近线当成答案。' },
+  { id: 'M8', ch: 'mvt', d: 2, q: '二阶导数判别法：若 $f\'(x_0)=0$ 且 $f\'\'(x_0)<0$，则 $x_0$ 处取？', o: ['极大值', '极小值', '拐点', '无法判断'], a: 0, exp: '$f\'\'<0$ 说明曲线在该点附近是凸的（开口向下），故为极大值。', pit: '符号记反：$f\'\'<0$ 是极大，$>0$ 是极小。' },
+  { id: 'M9', ch: 'mvt', d: 3, q: '求 $f(x)=xe^{-x}$ 的最大值。', ans: 'e^-1', exp: '$f\'=e^{-x}(1-x)=0$ 得 $x=1$，$f(1)=e^{-1}$。', pit: '求导时漏乘 $e^{-x}$ 的导数 $-1$。' },
+  { id: 'M10', ch: 'mvt', d: 2, q: '若 $f(x)=x^3+ax$ 在 $x=1$ 处取得极值，则 $a=$', ans: '-3', exp: '$f\'=3x^2+a$，$f\'(1)=0\\Rightarrow a=-3$。', pit: '只列 $f(1)=0$ 而不是 $f\'(1)=0$。' },
+
+  /* --- 不定积分 --- */
+  { id: 'I1', ch: 'intindef', d: 1, q: '求 $\\int x^2\\,dx$', ans: 'x^3/3', exp: '幂函数公式：$\\dfrac{x^{3}}{3}+C$。', pit: '漏写 +C。' },
+  { id: 'I2', ch: 'intindef', d: 1, q: '求 $\\int\\dfrac{1}{x}\\,dx$', ans: 'ln(abs(x))', exp: '结果为 $\\ln|x|+C$，用绝对值是为了覆盖 $x<0$。', pit: '写成 $\\ln x$ 丢掉了 $x<0$ 的情形。' },
+  { id: 'I3', ch: 'intindef', d: 1, q: '求 $\\int e^{2x}\\,dx$', ans: 'e^(2x)/2', exp: '凑微分：$\\dfrac12\\int e^{2x}d(2x)=\\dfrac{e^{2x}}{2}+C$。', pit: '写成 $e^{2x}$ 漏掉系数 $\\dfrac12$。' },
+  { id: 'I4', ch: 'intindef', d: 1, q: '求 $\\int\\sin 3x\\,dx$', ans: '-cos(3x)/3', exp: '$\\dfrac13\\int\\sin 3x\\,d(3x)=-\\dfrac{\\cos 3x}{3}+C$。', pit: '符号与系数同时易错。' },
+  { id: 'I5', ch: 'intindef', d: 2, q: '求 $\\int xe^x\\,dx$', ans: '(x-1)*e^x', exp: '分部积分：$u=x,dv=e^xdx$，得 $xe^x-e^x+C$。', pit: 'u、dv 选反；或第二次分部后忘记化简。' },
+  { id: 'I6', ch: 'intindef', d: 2, q: '求 $\\int\\ln x\\,dx$', ans: 'x*ln(x)-x', exp: '分部积分：$u=\\ln x,dv=dx$，得 $x\\ln x-x+C$。', pit: '不会把 $\\ln x$ 看成 $\\ln x\\cdot1$ 来分部。' },
+  { id: 'I7', ch: 'intindef', d: 1, q: '求 $\\int\\dfrac{dx}{1+x^2}$', ans: 'arctan(x)', exp: '基本积分表：$\\arctan x+C$。', pit: '与 $\\int\\dfrac{dx}{\\sqrt{1-x^2}}=\\arcsin x$ 记混。' },
+  { id: 'I8', ch: 'intindef', d: 2, q: '求 $\\int\\dfrac{x}{1+x^2}\\,dx$', ans: 'ln(1+x^2)/2', exp: '凑微分 $\\dfrac12\\int\\dfrac{d(1+x^2)}{1+x^2}=\\dfrac12\\ln(1+x^2)+C$。', pit: '分子少一个 2，系数写成 1。' },
+  { id: 'I9', ch: 'intindef', d: 2, q: '求 $\\int(2x+1)^5\\,dx$', ans: '(2x+1)^6/12', exp: '$\\dfrac12\\int(2x+1)^5d(2x+1)=\\dfrac{(2x+1)^6}{12}+C$。', pit: '直接把答案写成 $\\dfrac{(2x+1)^6}{6}$，漏除内层系数 2。' },
+  { id: 'I10', ch: 'intindef', d: 2, q: '求 $\\int\\sec^2x\\,dx$', ans: 'tan(x)', exp: '$\\tan x+C$，因为 $(\\tan x)\'=\\sec^2x$。', pit: '写成 $\\sec x\\tan x$（那是 $\\sec x$ 的导数）。' },
+
+  /* --- 定积分 --- */
+  { id: 'S1', ch: 'intdef', d: 1, q: '求 $\\int_0^1 x^2\\,dx$', ans: '1/3', exp: '牛顿—莱布尼茨：$\\left[\\dfrac{x^3}{3}\\right]_0^1=\\dfrac13$。', pit: '结果带 +C（定积分是数，没有常数项）。' },
+  { id: 'S2', ch: 'intdef', d: 1, q: '求 $\\int_0^{\\pi}\\sin x\\,dx$', ans: '2', exp: '$[-\\cos x]_0^{\\pi}=1-(-1)=2$。', pit: '把 $\\cos\\pi$ 当成 0。' },
+  { id: 'S3', ch: 'intdef', d: 1, q: '求 $\\int_0^1 e^x\\,dx$', ans: 'e-1', exp: '$[e^x]_0^1=e-1$。', pit: '写成 $e$，忘记减下限值 1。' },
+  { id: 'S4', ch: 'intdef', d: 1, q: '求 $\\int_1^e\\dfrac{dx}{x}$', ans: '1', exp: '$[\\ln x]_1^e=1$。', pit: '把 $\\ln 1$ 当成 1（实际是 0）。' },
+  { id: 'S5', ch: 'intdef', d: 1, q: '求 $\\int_{-1}^{1}x^3\\,dx$', ans: '0', exp: '奇函数在对称区间积分为 0。', pit: '硬算虽然也对，但忘记对称性会浪费时间。' },
+  { id: 'S6', ch: 'intdef', d: 2, q: '求由 $y=x^2$ 与 $y=x$ 围成的图形面积。', ans: '1/6', exp: '交点 $x=0,1$，$A=\\int_0^1(x-x^2)dx=\\dfrac12-\\dfrac13=\\dfrac16$。', pit: '上下位置判断反导致结果取负；或直接写绝对值不说明。' },
+  { id: 'S7', ch: 'intdef', d: 2, q: '求 $\\dfrac{d}{dx}\\int_0^{x}\\sin(t^2)\\,dt$', ans: 'sin(x^2)', exp: '$\\Phi\'(x)=f(x)=\\sin(x^2)$，上限的导数是 1。', pit: '把被积函数里的 $t$ 留着不换；或对 $\\sin(t^2)$ 强行积分。' },
+  { id: 'S8', ch: 'intdef', d: 1, q: '求 $\\int_0^{\\pi/2}\\cos x\\,dx$', ans: '1', exp: '$[\\sin x]_0^{\\pi/2}=1-0=1$。', pit: '把 $\\sin(\\pi/2)$ 当成 0。' },
+  { id: 'S9', ch: 'intdef', d: 2, q: '求反常积分 $\\int_1^{+\\infty}\\dfrac{dx}{x^2}$', ans: '1', exp: '$\\lim\\limits_{b\\to\\infty}\\left[-\\dfrac1x\\right]_1^b=1$。', pit: '直接代 ∞ 当数字算；忘记写成极限。' },
+  { id: 'S10', ch: 'intdef', d: 3, q: '曲线 $y=\\sqrt{x}$ 与 $x$ 轴、$x=1$ 围成的图形绕 $x$ 轴旋转所得体积是？', ans: 'pi/2', exp: '$V=\\pi\\int_0^1(\\sqrt x)^2dx=\\pi\\int_0^1x\\,dx=\\dfrac{\\pi}{2}$。', pit: '公式漏乘 π，或把 $y^2$ 写成 $y$。' },
+
+  /* --- 常微分方程 --- */
+  { id: 'O1', ch: 'ode', d: 1, q: '求微分方程 $y\'=2x$ 的通解。', ans: 'x^2', exp: '直接积分 $y=x^2+C$。', pit: '通解要带任意常数 C。' },
+  { id: 'O2', ch: 'ode', d: 1, q: '求 $y\'+y=0$ 满足 $y(0)=1$ 的特解。', ans: 'e^(-x)', exp: '通解 $y=Ce^{-x}$，代入得 $C=1$。', pit: '只写通解不代初始条件。' },
+  { id: 'O3', ch: 'ode', d: 2, q: '求 $y\'=y$ 满足 $y(0)=2$ 的特解。', ans: '2*e^x', exp: '通解 $y=Ce^{x}$，由 $y(0)=2$ 得 $C=2$。', pit: '把指数写成 $e^{-x}$。' },
+  { id: 'O4', ch: 'ode', d: 2, q: '求 $y\'+2y=0$ 满足 $y(0)=3$ 的特解。', ans: '3*e^(-2x)', exp: '通解 $y=Ce^{-2x}$，$C=3$。', pit: '漏掉负号，写成 $e^{2x}$。' },
+  { id: 'O5', ch: 'ode', d: 2, q: '求 $y\'=\\dfrac{x}{y}$ 满足 $y(0)=1$ 的特解（取 $y>0$）。', ans: 'sqrt(1+x^2)', exp: '分离变量 $y\\,dy=x\\,dx$，得 $y^2=x^2+C$，由 $y(0)=1$ 得 $C=1$。', pit: '开方后忘记根据初始条件取正号。' },
+  { id: 'O6', ch: 'ode', d: 1, q: '$y\'\'-3y\'+2y=0$ 的特征根是？', o: ['$r_1=1,\\ r_2=2$', '$r_1=-1,\\ r_2=-2$', '$r_1=1,\\ r_2=-2$', '$r_1=2,\\ r_2=3$'], a: 0, exp: '特征方程 $r^2-3r+2=0=(r-1)(r-2)$。', pit: '特征方程符号写反：$y\'\'-3y\'+2y=0$ 对应 $r^2-3r+2$。' },
+  { id: 'O7', ch: 'ode', d: 2, q: '$y\'\'-y=0$ 的通解是？', o: ['$C_1e^{x}+C_2e^{-x}$', '$C_1\\cos x+C_2\\sin x$', '$C_1e^{x}+C_2xe^{x}$', '$C_1+C_2x$'], a: 0, exp: '特征根 $r=\\pm1$，故通解为 $C_1e^{x}+C_2e^{-x}$。', pit: '与 $y\'\'+y=0$（对应 sin/cos）记混。' },
+  { id: 'O8', ch: 'ode', d: 2, q: '$y\'\'+y=0$ 的通解是？', o: ['$C_1\\cos x+C_2\\sin x$', '$C_1e^{x}+C_2e^{-x}$', '$C_1\\cos x$', '$C_1e^{ix}$'], a: 0, exp: '特征根 $r=\\pm i$，实部为 0，故为 $C_1\\cos x+C_2\\sin x$。', pit: '漏掉一个线性无关解，只写 $\\cos x$。' }
+];
+
+/* AI 纠错用的错因规则库（关键词 → 诊断建议） */
+const RULES = [
+  {
+    k: ['洛必达', 'lhopital', 'hospital'],
+    t: '洛必达法则使用检查',
+    msg: [
+      '先确认是 0/0 或 ∞/∞ 型，其它未定式（1^∞、0·∞、∞−∞、0^0、∞^0）必须先化型。',
+      '分子分母要在去心邻域内可导、且分母导数不为 0，最后还要保证导数之比的极限存在。',
+      '套一次后如果还是未定式可以继续套，但每步都要重新验型；出现循环说明该换方法。'
+    ]
+  },
+  {
+    k: ['等价无穷小', '等价', '替换'],
+    t: '等价无穷小替换检查',
+    msg: [
+      '只在乘除因子上替换；加减法里替换会丢掉高阶项（如 tan x − sin x 里各自换 x 得 0，真实是 x³/2）。',
+      '乘除替换时要把整个因子换掉，比如 ln(1+2x) 应换 2x，不是 x。',
+      '需要保留二阶及以上项时，改用泰勒展开。'
+    ]
+  },
+  {
+    k: ['换元', '代换', 'u=', '三角代换'],
+    t: '换元积分检查',
+    msg: [
+      '不定积分换元后必须把结果回代成原变量 x，答案里不能留 t 或 u。',
+      '定积分换元必须同时换上下限，换完可以直接用新上下限算，不必回代。',
+      '三角代换要看清根式类型：√(a²−x²) 用 sin，√(a²+x²) 用 tan，√(x²−a²) 用 sec。'
+    ]
+  },
+  {
+    k: ['分部积分', '分部'],
+    t: '分部积分检查',
+    msg: [
+      'u 的选取顺序：反三角 → 对数 → 幂函数 → 三角 → 指数，越靠前越当 u。',
+      '∫u dv = uv − ∫v du，第二项的负号极易漏。',
+      '出现与原积分相同的项时，移项解方程，而不是一直分部下去。'
+    ]
+  },
+  {
+    k: ['极限', 'lim'],
+    t: '极限计算检查',
+    msg: [
+      '先代入判断类型：能直接代入就直接代，避免无谓变形。',
+      '0/0 优先考虑等价无穷小或洛必达；含根式考虑有理化；含 ∞ 考虑同除最高次幂。',
+      '1^∞ 型统一化成 e 的 [(底数−1)×指数] 次幂求极限，不要直接把底数当 1。'
+    ]
+  },
+  {
+    k: ['导数', '求导', '微分'],
+    t: '求导检查',
+    msg: [
+      '复合函数逐层求导并相乘，最容易漏的是内层导数（sin 2x → 2cos 2x）。',
+      '乘积、商法则不能简化为"各自求导再相乘/相除"。',
+      '隐函数求导时 y 是 x 的函数，y² 求导得 2y·y′。'
+    ]
+  },
+  {
+    k: ['定积分', '积分限', '上下限'],
+    t: '定积分检查',
+    msg: [
+      '定积分是一个数，结果不要带 +C。',
+      '牛顿—莱布尼茨要求被积函数在区间上连续；有瑕点时要按反常积分取极限。',
+      '换元要换限；利用奇偶性可大幅简化，但要先确认区间对称。'
+    ]
+  },
+  {
+    k: ['极大', '极小', '极值', '最值', '单调'],
+    t: '极值/单调性检查',
+    msg: [
+      'f′(x₀)=0 只是驻点，是否为极值要看左右两侧导数符号是否变化。',
+      '最值要比较驻点、不可导点和端点的函数值，缺一不可。',
+      '第二充分条件：f″<0 极大，f″>0 极小，符号别记反。'
+    ]
+  },
+  {
+    k: ['微分方程', '通解', '特解', '特征方程'],
+    t: '微分方程检查',
+    msg: [
+      '先判断类型：可分离变量、一阶线性、二阶常系数齐次，方法完全不同。',
+      '一阶线性要先化成 y′+P(x)y=Q(x) 的标准形再代公式。',
+      '通解带任意常数，n 阶方程有 n 个；特解必须用初始条件定出常数。'
+    ]
+  },
+  {
+    k: ['连续', '间断'],
+    t: '连续性检查',
+    msg: [
+      '连续三要素：有定义、极限存在、极限等于函数值。',
+      '分段函数在分界点要分别算左右极限，再与函数值比较。',
+      '可去间断点是极限存在但不等或该点无定义，不等于"极限不存在"。'
+    ]
+  },
+  {
+    k: ['渐近线'],
+    t: '渐近线检查',
+    msg: [
+      '斜渐近线要算两个量：k=lim f(x)/x，b=lim[f(x)−kx]，两个都要算。',
+      '垂直渐近线看分母为零或函数趋于无穷的点，不是分母为零就一定存在。'
+    ]
+  }
+];
+
+/* ---------- ③ 存储 ---------- */
+const LS_KEY = 'gsc_state_v1';
+const DEFAULT_STATE = { wrong: [], history: [], meta: { created: Date.now() } };
+let STATE = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    const s = JSON.parse(raw);
+    return {
+      wrong: Array.isArray(s.wrong) ? s.wrong : [],
+      history: Array.isArray(s.history) ? s.history : [],
+      meta: s.meta || { created: Date.now() }
+    };
+  } catch (e) {
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+}
+function saveState() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(STATE)); } catch (e) { toast('本地存储写入失败，可能是浏览器隐私模式'); }
+}
+
+const Q_BY_ID = {};
+QUESTIONS.forEach(q => { Q_BY_ID[q.id] = q; });
+const CH_BY_ID = {};
+CHAPTERS.forEach(c => { CH_BY_ID[c.id] = c; });
+
+function chName(id) { return CH_BY_ID[id] ? CH_BY_ID[id].name : '未分类'; }
+function diffLabel(d) { return d === 1 ? '基础' : d === 2 ? '提高' : '综合'; }
+
+/* ---------- 工具 ---------- */
+const $ = sel => document.querySelector(sel);
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('on'), 2200);
+}
+let toastTimer = null;
+
+/* 把 [data-tex] 与文本中的 $...$ 都交给 KaTeX；未加载时保留原样 */
+function renderMath(root) {
+  if (!window.katex) return;
+  root.querySelectorAll('[data-tex]').forEach(n => {
+    if (n.getAttribute('data-done') === '1') return;
+    try {
+      katex.render(n.getAttribute('data-tex'), n, { throwOnError: false, displayMode: n.hasAttribute('data-block') });
+      n.setAttribute('data-done', '1');
+    } catch (e) { n.textContent = n.getAttribute('data-tex'); }
+  });
+  renderDollar(root);
+}
+
+function renderDollar(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(n) {
+      if (!n.nodeValue || n.nodeValue.indexOf('$') < 0) return NodeFilter.FILTER_REJECT;
+      const p = n.parentNode;
+      if (!p || !p.closest) return NodeFilter.FILTER_REJECT;
+      if (p.closest('.katex') || p.closest('textarea') || p.closest('input') || p.closest('script')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const targets = [];
+  while (walker.nextNode()) targets.push(walker.currentNode);
+  targets.forEach(node => {
+    const text = node.nodeValue;
+    if (text.indexOf('$') < 0) return;
+    const parts = text.split('$');
+    if (parts.length < 3) return;
+    const frag = document.createDocumentFragment();
+    parts.forEach((part, i) => {
+      if (i % 2 === 0) {
+        if (part) frag.appendChild(document.createTextNode(part));
+      } else if (!part.trim()) {
+        frag.appendChild(document.createTextNode('$' + part + '$'));
+      } else {
+        const span = document.createElement('span');
+        span.className = 'imath';
+        const needBig = /\\[dt]?frac|\\begin\{cases\}|\\int/.test(part);
+        try {
+          katex.render((needBig ? '\\displaystyle{' : '{') + part + '}', span, { throwOnError: false });
+          frag.appendChild(span);
+        } catch (e) {
+          frag.appendChild(document.createTextNode(part));
+        }
+      }
+    });
+    if (node.parentNode) node.parentNode.replaceChild(frag, node);
+  });
+}
+function tex(s) { return '<span data-tex="' + esc(s) + '">' + esc(s) + '</span>'; }
+
+/* TeX → 纯文本，用于列表里的一句话摘要（不再走 KaTeX） */
+const TEX_WORD = {
+  '\\lim': 'lim', '\\to': '→', '\\infty': '∞', '\\int': '∫', '\\pi': 'π', '\\sqrt': '√',
+  '\\sin': 'sin', '\\cos': 'cos', '\\tan': 'tan', '\\ln': 'ln', '\\log': 'log',
+  '\\cdot': '·', '\\times': '×', '\\div': '÷', '\\pm': '±', '\\alpha': 'α', '\\beta': 'β',
+  '\\Rightarrow': '⇒', '\\neq': '≠', '\\sim': '~', '\\approx': '≈', '\\le': '≤', '\\ge': '≥',
+  '\\dfrac': '', '\\frac': '', '\\limits': '', '\\left': '', '\\right': '', '\\,': ' ', '\\ ': ' ', '\\;': ' '
+};
+function plainTex(s) {
+  return String(s == null ? '' : s)
+    .replace(/\\[a-zA-Z]+/g, m => (TEX_WORD[m] !== undefined ? TEX_WORD[m] : m.slice(1)))
+    .replace(/[{}]/g, '').replace(/\$/g, '').replace(/\s+/g, ' ').trim();
+}
+
+/* ---------- ④ 视图 ---------- */
+const NAV = [
+  { id: 'home', name: '首页', ic: '◈' },
+  { id: 'practice', name: '出题练习', ic: '✎' },
+  { id: 'wrong', name: '错题本', ic: '✗' },
+  { id: 'kn', name: '知识点', ic: '▤' },
+  { id: 'ai', name: 'AI 纠错', ic: '◎' },
+  { id: 'data', name: '数据', ic: '⚙' }
+];
+const TITLES = {
+  home: ['首页', '大一高等数学 · 错题诊断与专项练习'],
+  practice: ['出题练习', '选章节 → 作答 → 自评 → 自动归档'],
+  wrong: ['错题本', '每道错题都有错因、正解和针对性建议'],
+  kn: ['知识点总结', '六章体系：概念、公式、易错点、解题套路'],
+  ai: ['AI 纠错诊断', '粘贴题目与你的答案，自动定位错在哪里'],
+  data: ['学习数据', '本地保存，可导出备份']
+};
+
+let ROUTE = 'home';
+let PRACTICE = null;
+let KN_OPEN = { limits: true };
+
+function nav() {
+  $('#nav').innerHTML = NAV.map(n =>
+    '<a class="nav-item ' + (ROUTE === n.id ? 'on' : '') + '" href="#/' + n.id + '">' +
+    '<span class="ic">' + n.ic + '</span>' + n.name + '</a>').join('');
+}
+
+function stats() {
+  const total = STATE.history.reduce((a, h) => a + h.total, 0);
+  const right = STATE.history.reduce((a, h) => a + h.right, 0);
+  const byCh = {};
+  CHAPTERS.forEach(c => { byCh[c.id] = { total: 0, right: 0 }; });
+  STATE.history.forEach(h => {
+    (h.items || []).forEach(it => {
+      if (!byCh[it.ch]) byCh[it.ch] = { total: 0, right: 0 };
+      byCh[it.ch].total++;
+      if (it.right) byCh[it.ch].right++;
+    });
+  });
+  const wrongMastered = STATE.wrong.filter(w => w.mastered).length;
+  return { total, right, rate: total ? Math.round(right / total * 100) : 0, byCh, wrongCount: STATE.wrong.length, wrongMastered, byCh };
+}
+
+function renderHome() {
+  const s = stats();
+  const weak = CHAPTERS.map(c => {
+    const b = s.byCh[c.id] || { total: 0, right: 0 };
+    return { id: c.id, name: c.name, total: b.total, rate: b.total ? Math.round(b.right / b.total * 100) : null };
+  }).sort((a, b) => {
+    if (a.rate === null && b.rate === null) return 0;
+    if (a.rate === null) return -1;
+    if (b.rate === null) return 1;
+    return a.rate - b.rate;
+  });
+
+  const recent = STATE.wrong.slice().sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 3);
+  const weakest = weak.find(w => w.rate !== null && w.rate < 80) || weak[0];
+
+  return `
+  <div class="hero">
+    <div style="flex:1;min-width:260px">
+      <h2 class="hero-t">一次做错，换三次记住</h2>
+      <div class="hero-d">这里不是刷题机器：每道题你都先自己判断"我到底做对没有"，错了才归档，并由内置符号引擎诊断出错在符号、系数还是常数项。</div>
+      <div class="row" style="margin-top:16px">
+        <a class="btn primary" href="#/practice">开始专项练习</a>
+        <a class="btn" href="#/ai">诊断一道错题</a>
+      </div>
+    </div>
+    <div style="flex:0 0 170px;text-align:center">
+      <div style="font-family:var(--serif);font-size:46px;font-weight:700;line-height:1;color:${s.total === 0 ? 'var(--mute)' : s.rate >= 80 ? 'var(--good)' : s.rate >= 50 ? 'var(--warn)' : 'var(--bad)'}">${s.total ? s.rate + '%' : '—'}</div>
+      <div class="muted" style="font-size:12.5px;margin-top:6px">${s.total ? '累计正确率' : '还没有作答记录'}</div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-n">${s.total}</div><div class="stat-l">已练题数</div></div>
+    <div class="stat"><div class="stat-n">${s.wrongCount}</div><div class="stat-l">错题本条目</div></div>
+    <div class="stat"><div class="stat-n">${s.wrongMastered}</div><div class="stat-l">已标记掌握</div></div>
+    <div class="stat"><div class="stat-n">${STATE.history.length}</div><div class="stat-l">练习轮次</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><div class="card-t">各章掌握度<small>按你的实际作答统计</small></div></div>
+    ${weak.map(w => `
+      <div class="krow">
+        <div class="nm">${w.name}</div>
+        <div class="bar"><i style="width:${w.rate === null ? 0 : w.rate}%;background:${w.rate === null ? '#e2ddd2' : w.rate >= 80 ? 'var(--good)' : w.rate >= 50 ? 'var(--warn)' : 'var(--bad)'}"></i></div>
+        <div class="pc">${w.rate === null ? '未练' : w.rate + '% (' + (s.byCh[w.id] ? s.byCh[w.id].right + '/' + s.byCh[w.id].total : '0/0') + ')'}</div>
+      </div>`).join('')}
+    ${s.total === 0 ? '<div class="hintline" style="margin-top:10px">还没有练习记录，先从一个章节开始吧。</div>' : ''}
+  </div>
+
+  <div class="card">
+    <div class="card-h"><div class="card-t">下一步建议</div></div>
+    <div class="row">
+      ${weakest ? '<a class="btn teal" href="#/practice?ch=' + weakest.id + '">练 ' + weakest.name + '</a>' : ''}
+      <a class="btn" href="#/wrong">复习错题本</a>
+      <a class="btn" href="#/kn">过一遍知识点</a>
+    </div>
+    ${recent.length ? '<hr class="sep"><div class="card-t" style="font-size:14px;margin-bottom:10px">最近错题</div>' +
+      recent.map(w => '<div style="padding:8px 0;border-bottom:1px dashed var(--line2);font-size:14px">' +
+        '<span class="tag ch">' + chName(w.ch) + '</span> <span style="margin-left:6px">' + esc(plainTex(w.q).slice(0, 88)) + '</span></div>').join('') : ''}
+  </div>`;
+}
+
+/* ----- 出题练习 ----- */
+let PICK = { ch: 'all', diff: 0, count: 10 };
+
+function renderPracticeSetup() {
+  return `
+  <div class="card">
+    <div class="card-h"><div class="card-t">选择练习范围</div></div>
+    <div class="field">
+      <label>章节</label>
+      <div class="row">
+        <button class="chip ${PICK.ch === 'all' ? 'on' : ''}" data-act="pick-ch" data-v="all">全部章节</button>
+        ${CHAPTERS.map(c => '<button class="chip ' + (PICK.ch === c.id ? 'on' : '') + '" data-act="pick-ch" data-v="' + c.id + '">' + c.name + '</button>').join('')}
+      </div>
+    </div>
+    <div class="field">
+      <label>难度</label>
+      <div class="row">
+        <button class="chip ${PICK.diff === 0 ? 'on' : ''}" data-act="pick-diff" data-v="0">不限</button>
+        <button class="chip ${PICK.diff === 1 ? 'on' : ''}" data-act="pick-diff" data-v="1">基础（会做就行）</button>
+        <button class="chip ${PICK.diff === 2 ? 'on' : ''}" data-act="pick-diff" data-v="2">提高（考试常考）</button>
+        <button class="chip ${PICK.diff === 3 ? 'on' : ''}" data-act="pick-diff" data-v="3">综合（拉开差距）</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>题量</label>
+      <div class="row">
+        ${[5, 10, 15].map(n => '<button class="chip ' + (PICK.count === n ? 'on' : '') + '" data-act="pick-count" data-v="' + n + '">' + n + ' 题</button>').join('')}
+      </div>
+    </div>
+    <hr class="sep">
+    <div class="row">
+      <button class="btn primary" data-act="start-round">开始作答</button>
+      <span class="muted" style="font-size:12.5px;align-self:center">共 ${countPool()} 道题符合条件</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><div class="card-t">做题流程</div></div>
+    <div class="sub" style="font-size:13.8px">
+      ① 自己先算，把答案填进去（函数要带括号，如 <code>sin(2x)</code>、<code>e^(-x)</code>）<br>
+      ② 提交后系统用符号引擎判定，并显示标准解法<br>
+      ③ 系统会问你"这道题你自己觉得做对了吗"——这个自评比机器判定更重要，答"做错了"会自动进错题本<br>
+      ④ 一轮结束给出报告：正确率、耗时、错题清单
+    </div>
+  </div>`;
+}
+
+function countPool() {
+  return QUESTIONS.filter(q => (PICK.ch === 'all' || q.ch === PICK.ch) && (PICK.diff === 0 || q.d === PICK.diff)).length;
+}
+
+function startRound(fromWrong) {
+  let pool;
+  if (fromWrong) {
+    pool = STATE.wrong.filter(w => !w.mastered && w.qid && Q_BY_ID[w.qid]).map(w => w.qid);
+    pool = Array.from(new Set(pool));
+  } else {
+    pool = QUESTIONS.filter(q => (PICK.ch === 'all' || q.ch === PICK.ch) && (PICK.diff === 0 || q.d === PICK.diff)).map(q => q.id);
+  }
+  if (!pool.length) { toast('这个范围里没有题目，换个条件试试'); return; }
+  shuffle(pool);
+  const ids = pool.slice(0, fromWrong ? Math.min(pool.length, 20) : PICK.count);
+  PRACTICE = {
+    ids, i: 0, start: Date.now(), items: [], review: !!fromWrong,
+    cur: { answer: '', choice: null, submitted: false, judged: null, asked: false }
+  };
+  location.hash = '#/practice/run';
+}
+
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+}
+
+function renderPracticeRun() {
+  if (!PRACTICE) return `<div class="card empty"><b>还没有开始练习</b><a href="#/practice">去选题</a></div>`;
+  const q = Q_BY_ID[PRACTICE.ids[PRACTICE.i]];
+  if (!q) return renderReport();
+  const cur = PRACTICE.cur;
+  const n = PRACTICE.ids.length, idx = PRACTICE.i + 1;
+
+  let body = '';
+  if (q.o) {
+    body = '<div class="opts">' + q.o.map((o, i) =>
+      '<button class="opt ' + (cur.choice === i ? 'on' : '') + '" data-act="choose" data-v="' + i + '"' + (cur.submitted ? ' disabled' : '') + '>' +
+      '<span class="k">' + 'ABCD'[i] + '</span><span>' + o + '</span></button>').join('') + '</div>' +
+      '<div class="row" style="margin-top:12px"><button class="btn primary" data-act="submit" ' + (cur.submitted || cur.choice === null ? 'disabled' : '') + '>提交</button></div>';
+  } else {
+    body = `<div class="answer-line">
+      <input class="ans" id="ansInput" placeholder="输入答案，例如 1/2、x^2+1、sin(2x)" value="${esc(cur.answer)}"${cur.submitted ? ' disabled' : ''}>
+      <button class="btn primary" data-act="submit" ${cur.submitted ? 'disabled' : ''}>提交</button>
+    </div>
+    <div class="hintline">支持 + − × ÷ ^ 与 sin cos tan ln log sqrt abs exp，常数写 pi、e；不定积分不用写 +C。</div>`;
+  }
+
+  let feedback = '';
+  if (cur.submitted) {
+    const v = cur.judged;
+    if (v.ok) {
+      feedback += '<div class="verdict ok"><div>✓</div><div><b>判定：正确</b><br>你的答案与标准答案等价。' +
+        (v.note ? '<br><span class="sub">' + v.note + '</span>' : '') + '</div></div>';
+    } else {
+      feedback += '<div class="verdict no"><div>×</div><div><b>判定：不正确</b><br>' + v.note +
+        (v.correct ? '<br>参考答案：<span class="m">' + esc(v.correct) + '</span>' : '') + '</div></div>';
+    }
+    feedback += '<div class="explain"><h4>标准解法</h4>' + q.exp + '</div>';
+    feedback += '<div class="pit"><b>易错点</b> ' + q.pit + '</div>';
+    if (!cur.asked) {
+      feedback += '<div class="ask"><div class="ask-t">这道题，你自己觉得做对了吗？</div>' +
+        '<div class="ask-d">这一步很重要：机器的判定可能受书写格式影响，你的自评比它更了解自己到底懂没懂。</div>' +
+        '<div class="row">' +
+        '<button class="btn teal" data-act="self" data-v="right">做对了</button>' +
+        '<button class="btn" data-act="self" data-v="wrong">做错了 / 蒙的</button>' +
+        '<button class="btn ghost" data-act="self" data-v="unsure">还不太确定</button>' +
+        '</div></div>';
+    }
+  }
+
+  const nextLabel = idx >= n ? '查看本轮报告' : '下一题';
+
+  return `
+  <div class="qmeta" style="margin-bottom:12px;justify-content:space-between">
+    <div class="row" style="gap:8px">
+      <span class="tag ch">${chName(q.ch)}</span>
+      <span class="tag">${diffLabel(q.d)}</span>
+      ${PRACTICE.review ? '<span class="tag warn">错题复习</span>' : ''}
+    </div>
+    <div class="muted" style="font-size:12.5px">第 ${idx} / ${n} 题</div>
+  </div>
+  <div class="qwrap">
+    <div class="qtext">${q.q}</div>
+    ${body}
+    ${feedback}
+    ${cur.submitted && cur.asked ? '<div class="row" style="margin-top:18px"><button class="btn primary" data-act="next">' + nextLabel + '</button></div>' : ''}
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="btn ghost sm" data-act="quit">结束本轮</button>
+    ${!cur.submitted ? '<button class="btn ghost sm" data-act="giveup">不会，直接看解析</button>' : ''}
+  </div>`;
+}
+
+function judge(q, cur) {
+  if (q.o) {
+    return { ok: cur.choice === q.a, correct: 'ABCD'[q.a], note: cur.choice === q.a ? '选项正确' : '正确选项是 ' + 'ABCD'[q.a] + '。' + q.o[q.a] };
+  }
+  const raw = (cur.answer || '').trim();
+  if (!raw) return { ok: false, correct: q.ans, note: '没有填写答案。' };
+  let user = null, ref = null;
+  try { user = mathCompile(raw); } catch (e) { user = null; }
+  try { ref = mathCompile(q.ans); } catch (e) { ref = null; }
+  if (!user) {
+    return { ok: false, correct: q.ans, note: '你的答案没能被解析，通常是格式问题：函数要带括号（例 sin(2x)），乘号用 *，指数用 ^。' };
+  }
+  if (!ref) return { ok: false, correct: q.ans, note: '参考答案解析失败（题目数据异常）。' };
+  if (mathEqual(user, ref)) {
+    const note = (mathIsConst(user) && mathIsConst(ref)) ? '数值与标准答案一致（允许四舍五入误差）。' : '在多个采样点上与标准答案完全一致。';
+    return { ok: true, correct: q.ans, note };
+  }
+  const d = mathDiff(user, ref);
+  if (q.ch === 'intindef' && d.kind === 'offset') {
+    return { ok: true, correct: q.ans, note: '与标准答案相差一个常数，对不定积分而言属于同一族原函数，判定为正确（正式答卷上记得写 +C）。' };
+  }
+  let note = d.note;
+  if (mathIsConst(user) && !mathIsConst(ref)) note = '你填的是一个常数，但本题答案应该是一个关于 x 的表达式。';
+  return { ok: false, correct: q.ans, note: note };
+}
+
+function submitCurrent() {
+  const q = Q_BY_ID[PRACTICE.ids[PRACTICE.i]];
+  const cur = PRACTICE.cur;
+  if (cur.submitted) return;
+  if (q.o && cur.choice === null) { toast('先选一个选项'); return; }
+  const v = judge(q, cur);
+  cur.submitted = true;
+  cur.judged = v;
+  mount();
+  const el = $('#ansInput');
+  if (el) el.blur();
+}
+
+function selfReport(verdict) {
+  const q = Q_BY_ID[PRACTICE.ids[PRACTICE.i]];
+  const cur = PRACTICE.cur;
+  cur.asked = true;
+  const right = verdict === 'right';
+  PRACTICE.items.push({
+    qid: q.id, ch: q.ch, right, machine: cur.judged ? cur.judged.ok : false, verdict, d: q.d
+  });
+
+  if (!right || !(cur.judged && cur.judged.ok)) {
+    addWrong(q, cur, verdict === 'right' ? 'machine-wrong' : 'self-wrong');
+  } else {
+    // 做对了，如果之前归档过就标记复习一次
+    const w = STATE.wrong.find(x => x.qid === q.id);
+    if (w) { w.reviews = (w.reviews || 0) + 1; if (w.reviews >= 2) w.mastered = true; }
+  }
+  saveState();
+  mount();
+}
+
+function addWrong(q, cur, source) {
+  const existed = STATE.wrong.find(w => w.qid === q.id);
+  const userAns = q.o ? ('ABCD'[cur.choice === null ? 0 : cur.choice]) : (cur.answer || '（空）');
+  if (existed) {
+    existed.ts = Date.now();
+    existed.userAns = userAns;
+    existed.reviews = existed.reviews || 0;
+    existed.mastered = false;
+    return;
+  }
+  STATE.wrong.unshift({
+    id: 'w' + Date.now() + Math.floor(Math.random() * 1000),
+    qid: q.id, ch: q.ch, q: q.q, ans: q.o ? ('ABCD'[q.a] + '. ' + q.o[q.a]) : q.ans,
+    userAns, exp: q.exp, pit: q.pit, ts: Date.now(), reviews: 0, mastered: false, source
+  });
+}
+
+function nextQuestion() {
+  PRACTICE.i++;
+  PRACTICE.cur = { answer: '', choice: null, submitted: false, judged: null, asked: false };
+  if (PRACTICE.i >= PRACTICE.ids.length) { finishRound(); return; }
+  mount();
+}
+
+/* 一轮结束：把本轮结果写入历史（只写一次） */
+function persistRound() {
+  if (!PRACTICE || !PRACTICE.items.length || PRACTICE.saved) return;
+  STATE.history.push({
+    ts: Date.now(),
+    total: PRACTICE.items.length,
+    right: PRACTICE.items.filter(i => i.right).length,
+    items: PRACTICE.items
+  });
+  PRACTICE.saved = true;
+  saveState();
+}
+
+function renderReport() {
+  if (!PRACTICE) return `<div class="card empty"><b>没有练习记录</b><a href="#/practice">开始一轮</a></div>`;
+  persistRound();
+  const items = PRACTICE.items;
+  const right = items.filter(i => i.right).length;
+  const total = items.length;
+  const rate = total ? Math.round(right / total * 100) : 0;
+  const mins = Math.max(1, Math.round((Date.now() - PRACTICE.start) / 60000));
+  return `
+  <div class="card">
+    <div class="card-h"><div class="card-t">本轮报告</div><span class="muted">用时约 ${mins} 分钟</span></div>
+    <div class="stats" style="grid-template-columns:repeat(3,1fr);margin-bottom:6px">
+      <div class="stat"><div class="stat-n">${right}/${total}</div><div class="stat-l">自评做对</div></div>
+      <div class="stat"><div class="stat-n">${rate}%</div><div class="stat-l">本轮正确率</div></div>
+      <div class="stat"><div class="stat-n">${items.filter(i => !i.right).length}</div><div class="stat-l">新进错题本</div></div>
+    </div>
+    <hr class="sep">
+    ${items.length === 0 ? '<div class="muted">这一轮没有作答记录。</div>' : items.map((i, k) => {
+      const q = Q_BY_ID[i.qid];
+      return '<div style="padding:10px 0;border-bottom:1px dashed var(--line2);font-size:14px">' +
+        '<span class="' + (i.right ? 'tag ok' : 'tag no') + '">' + (i.right ? '对' : '错') + '</span> ' +
+        '<span class="tag ch" style="margin-left:6px">' + chName(i.ch) + '</span> ' +
+        '<span style="margin-left:8px">' + q.q + '</span>' +
+        (i.right ? '' : '<div class="muted" style="font-size:12.5px;margin-top:4px">正确：' + (q.o ? 'ABCD'[q.a] : q.ans) + '</div>') +
+        '</div>';
+    }).join('')}
+    <div class="row" style="margin-top:18px">
+      <button class="btn primary" data-act="again">再来一轮</button>
+      <a class="btn" href="#/wrong">去错题本</a>
+      <a class="btn ghost" href="#/home">回首页</a>
+    </div>
+  </div>`;
+}
+
+function finishRound() {
+  persistRound();
+  location.hash = '#/practice/report';
+}
+
+/* ----- 错题本 ----- */
+let WFILTER = 'all';
+let WOPEN = {};
+
+function renderWrong() {
+  const list = STATE.wrong.filter(w => WFILTER === 'all' ? true : WFILTER === 'todo' ? !w.mastered : w.ch === WFILTER);
+  return `
+  <div class="card">
+    <div class="card-h">
+      <div class="card-t">错题本<small>共 ${STATE.wrong.length} 条，已掌握 ${STATE.wrong.filter(w => w.mastered).length} 条</small></div>
+      <div class="row">
+        ${STATE.wrong.length ? '<button class="btn teal sm" data-act="review-wrong">复习错题</button>' : ''}
+        <a class="btn sm" href="#/ai">诊断新错题</a>
+      </div>
+    </div>
+    <div class="row" style="margin-bottom:14px">
+      <button class="chip ${WFILTER === 'all' ? 'on' : ''}" data-act="wfilter" data-v="all">全部</button>
+      <button class="chip ${WFILTER === 'todo' ? 'on' : ''}" data-act="wfilter" data-v="todo">待掌握</button>
+      ${CHAPTERS.map(c => '<button class="chip ' + (WFILTER === c.id ? 'on' : '') + '" data-act="wfilter" data-v="' + c.id + '">' + c.short + '</button>').join('')}
+    </div>
+    ${list.length ? list.map(w => {
+      const open = WOPEN[w.id];
+      return '<div class="wrong-item ' + (open ? 'open' : '') + '">' +
+        '<div class="wrong-h">' +
+        '<span class="tag ch">' + chName(w.ch) + '</span>' +
+        (w.mastered ? '<span class="tag ok">已掌握</span>' : '<span class="tag no">待复习</span>') +
+        '<span class="muted" style="font-size:12px">' + new Date(w.ts).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) + '</span>' +
+        '<span class="spacer" style="flex:1"></span>' +
+        '<button class="btn ghost sm" data-act="wtoggle" data-v="' + w.id + '">' + (open ? '收起' : '展开答案') + '</button>' +
+        '</div>' +
+        '<div class="wrong-q">' + w.q + '</div>' +
+        '<div class="wrong-body">' +
+        '<div style="margin-bottom:8px"><b>你的答案</b>：<span class="m" style="font-family:var(--mono);color:var(--bad)">' + esc(w.userAns || '（空）') + '</span></div>' +
+        '<div style="margin-bottom:8px"><b>正确答案</b>：' + (w.qid && Q_BY_ID[w.qid] && Q_BY_ID[w.qid].o ? esc(w.ans) : '<span class="m" style="font-family:var(--mono);color:var(--good)">' + esc(w.ans) + '</span>') + '</div>' +
+        '<div style="margin-bottom:8px"><b>标准解法</b>：' + w.exp + '</div>' +
+        '<div style="margin-bottom:10px"><b>易错点</b>：' + w.pit + '</div>' +
+        '<div class="row">' +
+        '<button class="btn sm ' + (w.mastered ? '' : 'teal') + '" data-act="wmaster" data-v="' + w.id + '">' + (w.mastered ? '标记为待复习' : '我掌握了') + '</button>' +
+        '<button class="btn ghost sm" data-act="wdel" data-v="' + w.id + '">删除</button>' +
+        '</div></div></div>';
+    }).join('') : '<div class="empty"><b>这个分类下还没有错题</b>做错的题会自动进来，也可以去「AI 纠错」手动诊断后归档。</div>'}
+  </div>`;
+}
+
+/* ----- 知识点 ----- */
+function renderKn() {
+  return `
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-h"><div class="card-t">速查：必背公式与等价无穷小</div></div>
+    <div class="sub" style="font-size:13.5px;margin-bottom:10px">这页建议打印出来贴在桌前，做题卡住时先扫一眼。</div>
+    <div class="formulas">
+      ${tex('\\sin x\\sim x,\\ \\tan x\\sim x,\\ \\arcsin x\\sim x,\\ \\arctan x\\sim x')}
+      ${tex('\\ln(1+x)\\sim x,\\ e^x-1\\sim x,\\ 1-\\cos x\\sim\\frac{x^2}{2}')}
+      ${tex('(1+x)^\\alpha-1\\sim\\alpha x')}
+    </div>
+    <div class="formulas">
+      ${tex('\\int x^\\alpha dx=\\frac{x^{\\alpha+1}}{\\alpha+1}+C')}
+      ${tex('\\int\\frac{dx}{x}=\\ln|x|+C')}
+      ${tex('\\int e^x dx=e^x+C')}
+      ${tex('\\int\\frac{dx}{1+x^2}=\\arctan x+C')}
+      ${tex('\\int\\ln x\\,dx=x\\ln x-x+C')}
+    </div>
+  </div>
+  ${CHAPTERS.map((c, i) => {
+    const open = KN_OPEN[c.id];
+    return '<div class="kn-ch ' + (open ? 'open' : '') + '">' +
+      '<div class="kn-head" data-act="kn-toggle" data-v="' + c.id + '" style="cursor:pointer">' +
+      '<div class="kn-no">' + (i + 1) + '</div><div class="kn-name">' + c.name + '</div>' +
+      '<span class="muted" style="font-size:12.5px">' + c.points.length + ' 个要点</span>' +
+      '<span class="muted" style="margin-left:8px">' + (open ? '−' : '+') + '</span>' +
+      '</div>' +
+      '<div class="kn-body">' + c.points.map(p => `
+        <div class="kp">
+          <div class="kp-t">${p.t}</div>
+          <div class="kp-d">${p.d}</div>
+          ${p.f && p.f.length ? '<div class="formulas">' + p.f.map(f => '<div class="fd">' + tex(f) + '</div>').join('') + '</div>' : ''}
+          <div class="pit"><b>易错</b> ${p.pit}</div>
+        </div>`).join('') + '</div></div>';
+  }).join('')}`;
+}
+
+/* ----- AI 纠错 ----- */
+let AI_FORM = { q: '', mine: '', ref: '' };
+let AI_REPORT = null;
+
+function renderAI() {
+  return `
+  <div class="card">
+    <div class="card-h"><div class="card-t">粘贴一道题，让引擎帮你定位错误</div></div>
+    <div class="field">
+      <label>题目（可以直接复制题干，含公式也能识别）</label>
+      <textarea id="aiQ" rows="3" placeholder="例：求 lim(x→0) (e^x - 1 - x)/x^2">${esc(AI_FORM.q)}</textarea>
+    </div>
+    <div class="field">
+      <label>你的答案（表达式，函数带括号：sin(2x)、ln(1+x)、e^(-x)）</label>
+      <input class="inp" id="aiMine" placeholder="例：0" value="${esc(AI_FORM.mine)}">
+    </div>
+    <div class="field">
+      <label>正确答案（可选；不填的话会自动在题库里匹配这道题）</label>
+      <input class="inp" id="aiRef" placeholder="例：1/2" value="${esc(AI_FORM.ref)}">
+    </div>
+    <div class="row">
+      <button class="btn primary" data-act="ai-run">开始诊断</button>
+      <button class="btn ghost" data-act="ai-clear">清空</button>
+    </div>
+    <div class="hintline">诊断由内置的符号计算 + 错因规则库完成，完全离线：先做数值等价性比对，再判断是符号、系数、常数项还是方法层面的问题。</div>
+  </div>
+  ${AI_REPORT ? renderAIReport() : ''}`;
+}
+
+const SIG_DROP = ['limits', 'dfrac', 'frac', 'to', 'cdot', 'quad', 'left', 'right', 'begin', 'cases', 'end', 'displaystyle', 'text', 'mathrm', 'prime'];
+
+/* 中文数学术语 → 统一特征词，避免"求…的导数"这类关键词被当成无意义字符丢掉 */
+const CH_TERMS = [
+  ['不定积分', 'integ'], ['定积分', 'definteg'], ['积分', 'integ'],
+  ['微分方程', 'ode'], ['通解', 'odesol'], ['特解', 'odesol'], ['特征根', 'odechar'],
+  ['极大', 'extrema'], ['极小', 'extrema'], ['最大值', 'extrema'], ['最小值', 'extrema'], ['极值', 'extrema'], ['最值', 'extrema'],
+  ['导数', 'deriv'], ['求导', 'deriv'], ['微分', 'diff'], ['切线', 'tangent'],
+  ['极限', 'lim'], ['无穷小', 'infsm'], ['连续', 'cont'], ['间断', 'cont'],
+  ['单调', 'mono'], ['拐点', 'inflect'], ['凹凸', 'inflect'], ['渐近线', 'asym'],
+  ['面积', 'area'], ['体积', 'vol'], ['旋转', 'vol'],
+  ['洛必达', 'lhop'], ['中值', 'mvt'], ['罗尔', 'mvt'], ['拉格朗日', 'mvt'],
+  ['隐函数', 'implicit'], ['参数方程', 'param']
+];
+
+function sigTokens(text) {
+  const raw = String(text || '');
+  let s = raw.toLowerCase();
+  s = s.replace(/\$+/g, ' ').replace(/\\[a-zA-Z]+/g, m => ' ' + m.slice(1).toLowerCase() + ' ');
+  s = s.replace(/[，。；：、？！（）【】「」]/g, ' ');
+  const toks = (s.match(/[a-z]+|\d+(?:\.\d+)?/g) || []).filter(t => SIG_DROP.indexOf(t) < 0);
+  CH_TERMS.forEach(([zh, tag]) => { if (raw.indexOf(zh) >= 0) toks.push(tag); });
+  return toks;
+}
+
+function multisetScore(a, b) {
+  if (!a.length || !b.length) return 0;
+  const cnt = new Map();
+  a.forEach(t => cnt.set(t, (cnt.get(t) || 0) + 1));
+  let inter = 0;
+  b.forEach(t => {
+    const c = cnt.get(t) || 0;
+    if (c > 0) { inter++; cnt.set(t, c - 1); }
+  });
+  const p = inter / a.length, r = inter / b.length;
+  return (p + r) ? 2 * p * r / (p + r) : 0;
+}
+
+function findQuestionByText(t) {
+  const mine = sigTokens(t);
+  if (mine.length < 3) return null;
+  const scored = QUESTIONS.map(q => ({ q, s: multisetScore(mine, sigTokens(q.q)) }));
+  scored.sort((a, b) => b.s - a.s);
+  const top = scored[0], second = scored[1];
+  if (!top || top.s < 0.75) return null;
+  if (second && top.s - second.s < 0.05) return null;   // 两条题几乎一样像，宁可不匹配也别给错答案
+  return top.q;
+}
+
+function runAI() {
+  const q = ($('#aiQ').value || '').trim();
+  const mine = ($('#aiMine').value || '').trim();
+  const refRaw = ($('#aiRef').value || '').trim();
+  AI_FORM = { q, mine, ref: refRaw };
+  if (!q && !mine) { toast('至少填题目或你的答案'); return; }
+
+  const matched = findQuestionByText(q);
+  let ref = refRaw || (matched ? matched.ans : '');
+  const rep = { matched, ref, lines: [], sections: [], chapter: matched ? matched.ch : null };
+
+  // 1) 等价性判断
+  let userExpr = null, refExpr = null;
+  try { userExpr = mine ? mathCompile(mine) : null; } catch (e) { rep.parseErr = e.message; }
+  try { refExpr = ref && !/^[A-D]$/.test(ref) ? mathCompile(ref) : null; } catch (e) { }
+
+  if (userExpr && refExpr) {
+    let eq = mathEqual(userExpr, refExpr);
+    let d = null;
+    if (!eq) {
+      d = mathDiff(userExpr, refExpr);
+      if (matched && matched.ch === 'intindef' && d.kind === 'offset') eq = true;
+    }
+    rep.equal = eq;
+    if (eq) {
+      rep.sections.push({
+        t: '结论', html: '<div class="verdict ok"><div>✓</div><div><b>你的答案与参考答案等价。</b><br><span class="sub">如果这题你被判错了，大概率是书写格式或化简形式不同，思路是对的。</span></div></div>'
+      });
+    } else {
+      rep.diff = d;
+      const items = [];
+      items.push('数值比对结论：' + esc(d.note) + '<span class="conf hi">高置信</span>');
+      if (d.kind === 'sign') items.push('检查每一步的负号：求导、移项、积分下限代入、三角函数的符号。');
+      if (d.kind === 'scale') items.push('整体多乘了 ' + fmtNum(d.factor) + '，通常是链式法则漏/多乘内层导数，或换元后没有除以系数。');
+      if (d.kind === 'offset') items.push('差一个常数：不定积分要写 +C，但定积分的结果不该带常数；也可能是漏掉某一项（如展开时少了 $\\frac{x^2}{2}$）。');
+      if (d.kind === 'square') items.push('出现了平方关系，常见于把 $\\sqrt{\\ }$ 的结果直接平方，或 $\\ln$ 与幂混淆。');
+      if (d.kind === 'reciprocal') items.push('分子分母写反了，检查分式化简的最后一步，或导数公式是否记反。');
+      if (d.kind === 'diff') items.push('不只是符号或系数问题，说明方法或关键步骤有偏差，建议重看下面的标准解法。');
+      rep.sections.push({
+        t: '错因定位', html: '<ul class="rp-list">' + items.map(x => '<li>' + x + '</li>').join('') + '</ul>'
+      });
+    }
+  } else if (!userExpr && mine) {
+    rep.sections.push({
+      t: '格式问题', html: '<div class="verdict no"><div>!</div><div><b>你的答案没法被解析。</b><br>' +
+        '常见原因：函数没带括号（应写 <code>sin(2x)</code>）、用了中文括号或全角符号、混入了 "y=" 或 "+C" 以外的字符。<br>' +
+        '可以改写成标准表达式再试一次，例如把 <code>sin2xcosx</code> 写成 <code>sin(2x)*cos(x)</code>。</div></div>'
+    });
+  }
+
+  if (!refExpr && !matched) {
+    rep.sections.push({
+      t: '没有可比对的参考答案',
+      html: '<div class="verdict neutral"><div>?</div><div><b>无法做数值比对。</b><br>' +
+        '参考答案没填、题库里也没匹配到同一道题。这种情况下只能做方法层面的诊断：下面是按你描述的题型匹配出的常见错误清单，配合这一章的知识点自查。</div></div>'
+    });
+  }
+
+  // 2) 题库命中 → 给标准解法
+  if (matched) {
+    rep.sections.push({
+      t: '题库命中：' + chName(matched.ch) + ' · ' + diffLabel(matched.d),
+      html: '<div class="sub" style="font-size:13.5px;margin-bottom:10px">题目　' + matched.q + '</div>' +
+        '<div class="explain"><h4>标准解法</h4>' + matched.exp + '</div>' +
+        '<div class="pit"><b>易错点</b> ' + matched.pit + '</div>'
+    });
+  }
+
+  // 3) 关键词规则命中
+  const all = (q + ' ' + (mine || '') + ' ' + (refRaw || '')).toLowerCase();
+  const hits = RULES.filter(r => r.k.some(k => all.includes(k.toLowerCase()))).slice(0, 3);
+  if (hits.length) {
+    rep.sections.push({
+      t: '按你的表述匹配到的检查清单',
+      html: hits.map(h => '<div class="rp-sec"><div class="kp-t">' + h.t + '</div><ul class="rp-list">' +
+        h.msg.map(m => '<li>' + m + '</li>').join('') + '</ul></div>').join('')
+    });
+  }
+
+  // 4) 下一步
+  const ch = matched ? matched.ch : guessChapter(all);
+  const recos = QUESTIONS.filter(x => x.ch === ch && x.d <= 2).slice(0, 3);
+  rep.sections.push({
+    t: '下一步',
+    html: '<div class="row">' +
+      (ch ? '<a class="btn teal sm" href="#/practice?ch=' + ch + '">练 ' + chName(ch) + ' 同类题</a>' : '') +
+      '<a class="btn sm" href="#/kn">看这一章的知识点</a>' +
+      (matched ? '<button class="btn sm" data-act="ai-archive" data-v="' + matched.id + '">把这题记进错题本</button>' : '') +
+      '</div>' +
+      (recos.length ? '<div class="hintline">推荐练习：' + recos.map(r => esc(plainTex(r.q)).slice(0, 46)).join(' ／ ') + '</div>' : '')
+  });
+
+  AI_REPORT = rep;
+  mount();
+}
+
+function guessChapter(text) {
+  const map = [
+    ['limits', ['极限', 'lim', '无穷小', '连续', '间断']],
+    ['deriv', ['导数', '求导', '微分', '切线']],
+    ['mvt', ['中值', '极值', '单调', '拐点', '渐近线', '洛必达']],
+    ['intindef', ['不定积分', '原函数', '换元', '分部']],
+    ['intdef', ['定积分', '面积', '体积', '反常积分']],
+    ['ode', ['微分方程', '通解', '特解', '特征方程']]
+  ];
+  let best = null, bestN = 0;
+  map.forEach(([id, ks]) => {
+    const n = ks.filter(k => text.includes(k.toLowerCase())).length;
+    if (n > bestN) { bestN = n; best = id; }
+  });
+  return best;
+}
+
+function renderAIReport() {
+  const r = AI_REPORT;
+  return '<div class="report"><h3>诊断报告</h3>' +
+    r.sections.map(s => '<div class="rp-sec"><div class="rp-t">' + s.t + '</div>' + s.html + '</div>').join('') +
+    '</div>';
+}
+
+/* ----- 数据 ----- */
+function renderData() {
+  const s = stats();
+  return `
+  <div class="card">
+    <div class="card-h"><div class="card-t">学习数据</div></div>
+    <div class="kv"><span>累计练习轮次</span><b>${STATE.history.length}</b></div>
+    <div class="kv"><span>累计作答</span><b>${s.total} 题</b></div>
+    <div class="kv"><span>累计正确率</span><b>${s.total ? s.rate + '%' : '—'}</b></div>
+    <div class="kv"><span>错题条目</span><b>${STATE.wrong.length}</b></div>
+    <div class="kv"><span>数据创建时间</span><b>${new Date(STATE.meta.created || Date.now()).toLocaleDateString('zh-CN')}</b></div>
+    <hr class="sep">
+    <div class="sub" style="font-size:13.5px;margin-bottom:12px">所有记录只存在这个浏览器的 localStorage 里，不上传任何服务器。换设备或清缓存前记得导出。</div>
+    <div class="row">
+      <button class="btn primary" data-act="export">导出备份（JSON）</button>
+      <button class="btn" data-act="import">导入备份</button>
+      <button class="btn ghost" data-act="reset">清空全部数据</button>
+    </div>
+    <input type="file" id="importFile" accept=".json" style="display:none">
+  </div>
+  <div class="card">
+    <div class="card-h"><div class="card-t">关于判定引擎</div></div>
+    <div class="sub" style="font-size:13.5px">
+      页面内置了一个表达式解析与数值采样比对引擎：把你的答案和标准答案都编译成函数，在 9 个采样点上比较数值是否一致（函数类答案要求全部一致，常数类答案允许 0.1% 的舍入误差）。<br><br>
+      它能识别等价写法（<code>x^2/2</code> 与 <code>0.5*x^2</code>、<code>ln(1+x)</code> 与 <code>log(1+x)</code>），也能定位符号错误、系数倍数、常数项差异。但它不是符号计算系统，<b>不认</b>没有括号的函数写法（<code>sin2x</code> 需写成 <code>sin(2x)</code>），也不处理带绝对值分段、级数、级数收敛等超出大一上册的内容。
+    </div>
+  </div>`;
+}
+
+/* ---------- ⑤ 路由与挂载 ---------- */
+function parseHash() {
+  const h = (location.hash || '#/home').replace(/^#\//, '');
+  const [path, query] = h.split('?');
+  const seg = path.split('/');
+  return { page: seg[0] || 'home', sub: seg[1] || '', query: query || '' };
+}
+
+function mount() {
+  const { page, sub, query } = parseHash();
+  if (query) {
+    const m = query.match(/ch=([a-z]+)/);
+    if (m && CH_BY_ID[m[1]]) PICK.ch = m[1];
+  }
+  ROUTE = page === 'practice' && sub ? 'practice' : page;
+  nav();
+
+  let html = '';
+  if (page === 'home') html = renderHome();
+  else if (page === 'practice') {
+    if (sub === 'run') html = renderPracticeRun();
+    else if (sub === 'report') html = renderReport();
+    else html = renderPracticeSetup();
+  }
+  else if (page === 'wrong') html = renderWrong();
+  else if (page === 'kn') html = renderKn();
+  else if (page === 'ai') html = renderAI();
+  else if (page === 'data') html = renderData();
+  else html = renderHome();
+
+  const t = TITLES[page] || TITLES.home;
+  $('#tbTitle').textContent = page === 'practice' && sub === 'run' ? '作答中' : t[0];
+  $('#tbSub').textContent = t[1];
+  $('#view').innerHTML = html;
+  renderMath($('#view'));
+
+  const s = stats();
+  $('#tbRight').innerHTML = '<span>错题 ' + s.wrongCount + '</span><span style="color:var(--line)">|</span><span>正确率 ' + (s.total ? s.rate + '%' : '—') + '</span>';
+  $('#sidefoot').innerHTML = '本地保存 · 不上传<br>大一高数 · 六章 ' + QUESTIONS.length + ' 题';
+
+  // 恢复输入框焦点
+  const ai = $('#ansInput');
+  if (ai) ai.focus();
+}
+
+/* ---------- 事件 ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.getAttribute('data-act');
+  const v = el.getAttribute('data-v');
+
+  if (act === 'pick-ch') { PICK.ch = v; mount(); }
+  else if (act === 'pick-diff') { PICK.diff = Number(v); mount(); }
+  else if (act === 'pick-count') { PICK.count = Number(v); mount(); }
+  else if (act === 'start-round') { startRound(false); }
+  else if (act === 'review-wrong') { startRound(true); }
+  else if (act === 'choose') {
+    if (!PRACTICE || PRACTICE.cur.submitted) return;
+    PRACTICE.cur.choice = Number(v);
+    mount();
+  }
+  else if (act === 'submit') { submitCurrent(); }
+  else if (act === 'giveup') {
+    PRACTICE.cur.answer = PRACTICE.cur.answer || '（放弃）';
+    const q = Q_BY_ID[PRACTICE.ids[PRACTICE.i]];
+    PRACTICE.cur.submitted = true;
+    PRACTICE.cur.judged = { ok: false, correct: q.o ? 'ABCD'[q.a] : q.ans, note: '你选择了直接看解析，这题按"不会"处理。' };
+    mount();
+  }
+  else if (act === 'self') { selfReport(v); }
+  else if (act === 'next') { nextQuestion(); }
+  else if (act === 'quit') { finishRound(); }
+  else if (act === 'again') { location.hash = '#/practice'; PRACTICE = null; mount(); }
+  else if (act === 'wfilter') { WFILTER = v; mount(); }
+  else if (act === 'wtoggle') { WOPEN[v] = !WOPEN[v]; mount(); }
+  else if (act === 'wmaster') {
+    const w = STATE.wrong.find(x => x.id === v);
+    if (w) { w.mastered = !w.mastered; if (w.mastered) w.reviews = (w.reviews || 0) + 1; saveState(); mount(); }
+  }
+  else if (act === 'wdel') {
+    STATE.wrong = STATE.wrong.filter(x => x.id !== v);
+    saveState(); mount(); toast('已删除');
+  }
+  else if (act === 'kn-toggle') { KN_OPEN[v] = !KN_OPEN[v]; mount(); }
+  else if (act === 'ai-run') { runAI(); }
+  else if (act === 'ai-clear') { AI_FORM = { q: '', mine: '', ref: '' }; AI_REPORT = null; mount(); }
+  else if (act === 'ai-archive') {
+    const q = Q_BY_ID[v];
+    const mine = ($('#aiMine') ? $('#aiMine').value : '') || '';
+    addWrong(q, { answer: mine, choice: null }, 'ai');
+    saveState(); toast('已加入错题本'); mount();
+  }
+  else if (act === 'export') { exportData(); }
+  else if (act === 'import') { $('#importFile').click(); }
+  else if (act === 'reset') {
+    if (confirm('确定清空所有练习记录和错题吗？此操作不可撤销，建议先导出备份。')) {
+      STATE = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState(); mount(); toast('已清空');
+    }
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (!PRACTICE || !PRACTICE.cur) return;
+  if (e.key === 'Enter') {
+    const a = document.activeElement;
+    if (a && a.id === 'ansInput') { e.preventDefault(); submitCurrent(); }
+  }
+});
+
+document.addEventListener('input', e => {
+  if (e.target.id === 'ansInput' && PRACTICE) PRACTICE.cur.answer = e.target.value;
+  if (e.target.id === 'aiQ') AI_FORM.q = e.target.value;
+  if (e.target.id === 'aiMine') AI_FORM.mine = e.target.value;
+  if (e.target.id === 'aiRef') AI_FORM.ref = e.target.value;
+});
+
+document.addEventListener('change', e => {
+  if (e.target.id === 'importFile') {
+    const f = e.target.files[0];
+    if (!f) return;
+    const fr = new FileReader();
+    fr.onload = () => {
+      try {
+        const s = JSON.parse(fr.result);
+        if (!s || !Array.isArray(s.wrong)) throw new Error('格式不对');
+        STATE = { wrong: s.wrong, history: s.history || [], meta: s.meta || { created: Date.now() } };
+        saveState(); mount(); toast('导入成功');
+      } catch (err) { toast('导入失败：不是本工具导出的文件'); }
+    };
+    fr.readAsText(f);
+    e.target.value = '';
+  }
+});
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(STATE, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '高数诊所备份-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  toast('已导出');
+}
+
+window.addEventListener('hashchange', () => { mount(); });
+window.addEventListener('load', () => { renderMath($('#view')); });
+
+/* KaTeX 是 defer 加载的，可能比本脚本晚到：轮询到它可用后补渲染一次 */
+let katexTry = 0;
+const katexTick = setInterval(() => {
+  if (window.katex) { clearInterval(katexTick); renderMath($('#view')); }
+  else if (++katexTry > 40) clearInterval(katexTick);
+}, 120);
+
+/* 首屏 */
+if (!location.hash) location.hash = '#/home';
+mount();
+</script>
+</body>
+</html>
